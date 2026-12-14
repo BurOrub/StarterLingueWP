@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Starter Lingue
  * Description: Traduzioni del sito per il tema Starter: un solo contenuto, con una versione per ogni lingua (/en/, /de/…). Impostazioni in Personalizza → Opzioni → Traduzioni.
- * Version: 0.5.2
+ * Version: 0.5.3
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
 	return;
 }
 
-define( 'STARTER_LINGUE_VERSION', '0.5.2' );
+define( 'STARTER_LINGUE_VERSION', '0.5.3' );
 define( 'STARTER_LINGUE_FILE', __FILE__ );
 define( 'STARTER_LINGUE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'STARTER_LINGUE_URL', plugin_dir_url( __FILE__ ) );
@@ -52,7 +52,7 @@ if ( starter_lingue_enabled() ) {
 	if ( is_admin() ) {
 		require_once STARTER_LINGUE_DIR . 'inc/admin.php';
 		require_once STARTER_LINGUE_DIR . 'inc/texts-admin.php';
-		require_once STARTER_LINGUE_DIR . 'inc/xlsx.php';
+		require_once STARTER_LINGUE_DIR . 'inc/csv.php';
 		require_once STARTER_LINGUE_DIR . 'inc/transfer.php';
 	}
 }

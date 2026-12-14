@@ -232,8 +232,14 @@ add_filter(
 			foreach ( array_keys( starter_lingue_image_parts() ) as $part ) {
 				$name = 'starter_' . $part . '_' . $lang;
 
-				// La Libreria manda sempre tutti i campi: si salva solo quello cambiato.
-				if ( isset( $data[ $name ] ) && starter_lingue_text_norm( wp_unslash( $data[ $name ] ) ) !== starter_lingue_text_norm( (string) get_post_meta( $post['ID'], starter_lingue_image_key( $part, $lang ), true ) ) ) {
+				if ( ! isset( $data[ $name ] ) ) {
+					continue;
+				}
+
+				$changed = starter_lingue_text_norm( wp_unslash( $data[ $name ] ) ) !== starter_lingue_text_norm( (string) get_post_meta( $post['ID'], starter_lingue_image_key( $part, $lang ), true ) );
+
+				// La Libreria manda sempre tutti i campi: si salva solo quello cambiato. "Aggiorna" nella scheda dell'immagine conferma anche una traduzione rimasta indietro.
+				if ( $changed || ( isset( $_POST['action'] ) && 'editpost' === $_POST['action'] && starter_lingue_image_outdated( $post['ID'], $part, $lang ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 					starter_lingue_set_image_text( (int) $post['ID'], $part, $lang, wp_unslash( $data[ $name ] ) );
 				}
 			}

@@ -22,7 +22,7 @@
 			var shown = 0;
 			group.querySelectorAll('.starter-testi__row').forEach(function (row) {
 				var field = row.querySelector('[data-nome]');
-				var text = (row.querySelector('label').textContent + ' ' + field.value + ' ' + field.placeholder).toLowerCase();
+				var text = (row.textContent + (field ? ' ' + field.value + ' ' + field.placeholder : '')).toLowerCase(); // Le immagini sono link, senza campo.
 				var ok = (!words || text.indexOf(words) !== -1) && (!missing.checked || /missing|outdated/.test(row.dataset.stato));
 				row.hidden = !ok;
 				if (ok) shown++;

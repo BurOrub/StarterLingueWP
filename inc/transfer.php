@@ -1,8 +1,8 @@
 <?php
 /**
- * Esporta e importa: tutti i testi di una lingua in un foglio Excel, originale a sinistra e traduzione a destra.
+ * Esporta e importa: tutti i testi di una lingua in un file CSV, originale a sinistra e traduzione a destra.
  *
- * Il file si manda a chi traduce e si ricarica da Personalizza → Opzioni → Traduzioni. Ogni riga ha un codice (colonna nascosta) che dice
+ * Il file si manda a chi traduce e si ricarica da Personalizza → Opzioni → Traduzioni. Ogni riga ha un codice (ultima colonna) che dice
  * dove sta il testo: "t/nome" = Testi tradotti, "p/12/…" = contenuto 12. L'originale scritto nella riga deve essere ancora quello del
  * sito: se nel frattempo è cambiato la riga si salta, così non finisce mai una traduzione sul testo sbagliato.
  *
@@ -403,10 +403,10 @@ function starter_lingue_export_rows( $lang, $todo_only ) {
 		'ready'    => __( 'Già pronta', 'starter-lingue' ),
 		'ok'       => __( 'Tradotto', 'starter-lingue' ),
 	);
-	$rows   = array( array( 'starter-lingue:' . $lang, __( 'Dove', 'starter-lingue' ), __( 'Stato', 'starter-lingue' ), starter_lingue_name( starter_lingue_default() ), starter_lingue_name( $lang ) ) );
+	$rows   = array( array( __( 'Dove', 'starter-lingue' ), __( 'Stato', 'starter-lingue' ), starter_lingue_name( starter_lingue_default() ), starter_lingue_name( $lang ), 'starter-lingue:' . $lang . ':✓' ) ); // Il ✓ si rovina se il file viene salvato senza UTF-8: così l'importazione se ne accorge.
 	$add    = static function ( $code, $where, $source, $value, $state ) use ( &$rows, $labels, $todo_only ) {
 		if ( ( ! $todo_only || in_array( $state, array( 'missing', 'same', 'outdated' ), true ) ) && strlen( $source ) < STARTER_LINGUE_CELL && strlen( $value ) < STARTER_LINGUE_CELL ) {
-			$rows[] = array( $code, $where, $labels[ $state ], $source, $value );
+			$rows[] = array( $where, $labels[ $state ], $source, $value, $code );
 		}
 	};
 
@@ -457,22 +457,17 @@ add_action(
 			wp_die( esc_html__( 'Non c\'è niente da tradurre o aggiornare: questa lingua è completa.', 'starter-lingue' ), esc_html__( 'Traduzioni complete', 'starter-lingue' ), array( 'response' => 200 ) );
 		}
 
-		$path = starter_lingue_xlsx_write( $rows, array( 0, 38, 14, 70, 70 ), 4 );
-
-		if ( is_wp_error( $path ) ) {
-			wp_die( esc_html( $path->get_error_message() ) );
-		}
+		$file = starter_lingue_csv_write( $rows );
 
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}
 
 		nocache_headers();
-		header( 'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' );
-		header( 'Content-Disposition: attachment; filename="traduzioni-' . $lang . '-' . sanitize_title( get_bloginfo( 'name' ) ) . '-' . wp_date( 'Y-m-d' ) . ( $todo ? '-da-tradurre' : '' ) . '.xlsx"' );
-		header( 'Content-Length: ' . filesize( $path ) );
-		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		wp_delete_file( $path );
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="traduzioni-' . $lang . '-' . sanitize_title( get_bloginfo( 'name' ) ) . '-' . wp_date( 'Y-m-d' ) . ( $todo ? '-da-tradurre' : '' ) . '.csv"' );
+		header( 'Content-Length: ' . strlen( $file ) );
+		echo $file; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
 	}
 );
@@ -640,13 +635,13 @@ function starter_lingue_import_post( $original, $lang, array $lines ) {
  * @return array|WP_Error lang, testi, contenuti, nuovi, persi, errori.
  */
 function starter_lingue_import( array $rows, $dry ) {
-	$head = (string) ( $rows[0][0] ?? '' );
+	$head = trim( (string) ( $rows[0][4] ?? '' ) );
 
 	if ( 0 !== strpos( $head, 'starter-lingue:' ) ) {
-		return new WP_Error( 'starter_lingue', __( 'Questo file non viene da "Esporta", oppure è stata cancellata la prima riga o la prima colonna (nascosta).', 'starter-lingue' ) );
+		return new WP_Error( 'starter_lingue', __( 'Questo file non viene da "Esporta", oppure è stata cancellata la prima riga o l\'ultima colonna.', 'starter-lingue' ) );
 	}
 
-	$lang = sanitize_key( substr( $head, 15 ) );
+	$lang = sanitize_key( explode( ':', $head )[1] );
 
 	if ( ! in_array( $lang, starter_lingue_others(), true ) ) {
 		/* translators: %s: lingua. */
@@ -665,8 +660,8 @@ function starter_lingue_import( array $rows, $dry ) {
 	);
 
 	foreach ( array_slice( $rows, 1 ) as $row ) {
-		$code  = trim( (string) ( $row[0] ?? '' ) );
-		$line  = array( starter_lingue_text_norm( $row[3] ?? '' ), starter_lingue_text_norm( $row[4] ?? '' ) );
+		$code  = trim( (string) ( $row[4] ?? '' ) );
+		$line  = array( starter_lingue_text_norm( $row[2] ?? '' ), starter_lingue_text_norm( $row[3] ?? '' ) );
 
 		if ( '' === $code || '' === $line[1] ) {
 			continue; // Casella lasciata vuota: resta tutto com'è.
@@ -763,7 +758,7 @@ add_action(
 		wp_raise_memory_limit( 'admin' );
 		set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions
 
-		$rows = starter_lingue_xlsx_read( $file['tmp_name'] );
+		$rows = starter_lingue_csv_read( $file['tmp_name'] );
 		$dry  = empty( $_POST['conferma'] );
 		$done = is_wp_error( $rows ) ? $rows : starter_lingue_with(
 			starter_lingue_default(),
@@ -814,7 +809,7 @@ add_action(
 
 			public function render_content() {
 				echo '<div class="starter-lingue-io" style="border-top:1px solid #dcdcde;margin-top:8px;padding-top:14px"><span class="customize-control-title">' . esc_html__( 'Esporta', 'starter-lingue' ) . '</span>';
-				echo '<span class="description customize-control-description">' . esc_html__( 'Un file Excel con tutti i testi, da mandare a chi traduce o da tenere come copia.', 'starter-lingue' ) . '</span>';
+				echo '<span class="description customize-control-description">' . esc_html__( 'Un file CSV con tutti i testi, da mandare a chi traduce o da tenere come copia.', 'starter-lingue' ) . '</span>';
 				echo '<p style="margin:8px 0"><label><input type="checkbox" data-mancanti> ' . esc_html__( 'Solo quelli da tradurre o aggiornare', 'starter-lingue' ) . '</label></p>';
 
 				foreach ( starter_lingue_others() as $code ) {
@@ -828,7 +823,7 @@ add_action(
 
 				echo '<span class="customize-control-title" style="margin-top:16px">' . esc_html__( 'Importa', 'starter-lingue' ) . '</span>';
 				echo '<span class="description customize-control-description">' . esc_html__( 'Ricarica il file compilato. Prima di cambiare qualcosa ti dico che cosa ho trovato.', 'starter-lingue' ) . '</span>';
-				echo '<p style="margin:8px 0"><label><span class="screen-reader-text">' . esc_html__( 'File Excel da importare', 'starter-lingue' ) . '</span><input type="file" accept=".xlsx" data-file style="max-width:100%"></label></p>';
+				echo '<p style="margin:8px 0"><label><span class="screen-reader-text">' . esc_html__( 'File CSV da importare', 'starter-lingue' ) . '</span><input type="file" accept=".csv,text/csv" data-file style="max-width:100%"></label></p>';
 				echo '<p data-esito role="status" style="margin:8px 0"></p>';
 				echo '<button type="button" class="button button-primary" data-conferma hidden>' . esc_html__( 'Importa', 'starter-lingue' ) . '</button></div>';
 			}

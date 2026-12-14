@@ -1,0 +1,33 @@
+# Starter Lingue
+
+**English** · [Italiano](#italiano)
+
+Multilingual sites for the [Starter Theme](https://github.com/BurOrub/StarterThemeWP), without WPML. Each page, post, project, property or product stays **one single content with one ID**; the translation is attached to it and has its own address (`/en/…`, `/de/…`).
+
+- **Languages**: *Customize → Options → Traduzioni*. Turn a language on and the switcher appears in the header. With no extra language on, the plugin loads only its settings and the site does not change.
+- **Pages and posts**: the *Traduzioni* box in the editor creates the translation as a copy of the original, to be translated in the normal editor. When the original changes you get a notice with the list of changes, to import one by one.
+- **Everything else** (menu, header, footer, forms, categories, cookie banner, shop texts, image texts): *Appearance → Testi tradotti*, original on the left and translation on the right.
+- **Images**: alternative text, title, caption and description for each language, also in the Media Library.
+- **Export / import**: an Excel file with all the texts (or only the missing ones), to send to a translator and load back.
+- **SEO**: translated addresses, `hreflang`, sitemap and Yoast titles and descriptions for each language.
+- **WooCommerce**: products, attributes, cart, checkout, account and customer emails in the language of the order.
+- **Requires**: the Starter Theme 1.0.15+, Starter Blocks 0.3.3+ and, for editing from the site, Starter Live 0.2.3+. It stays off if WPML is active.
+- **Install**: download the latest [release](../../releases/latest) (`starter-lingue.zip`), upload it in *Plugins → Add New → Upload*, activate.
+- **Updates**: the plugin checks the latest release of this repository (every 6 hours) and WordPress shows the usual update notice. To turn it off: `define( 'STARTER_LINGUE_UPDATE_REPO', '' );` in `wp-config.php`.
+
+---
+
+## Italiano
+
+Siti in più lingue per lo [Starter Theme](https://github.com/BurOrub/StarterThemeWP), senza WPML. Ogni pagina, articolo, progetto, immobile o prodotto resta **un solo contenuto con un solo ID**; la traduzione è collegata e ha il suo indirizzo (`/en/…`, `/de/…`).
+
+- **Lingue**: *Personalizza → Opzioni → Traduzioni*. Accendi una lingua e il selettore compare nell'header. Senza altre lingue accese il plugin carica solo le impostazioni e il sito resta com'è.
+- **Pagine e articoli**: il riquadro *Traduzioni* nell'editor crea la traduzione come copia dell'originale, da tradurre nell'editor normale. Quando l'originale cambia arriva un avviso con l'elenco delle modifiche, da importare una per una.
+- **Tutto il resto** (menu, header, footer, moduli, categorie, banner dei cookie, testi del negozio, testi delle immagini): *Aspetto → Testi tradotti*, originale a sinistra e traduzione a destra.
+- **Immagini**: testo alternativo, titolo, didascalia e descrizione per ogni lingua, anche dalla Libreria media.
+- **Esporta / importa**: un file Excel con tutti i testi (o solo quelli mancanti), da mandare a chi traduce e ricaricare.
+- **SEO**: indirizzi tradotti, `hreflang`, sitemap, titoli e descrizioni di Yoast per ogni lingua.
+- **WooCommerce**: prodotti, attributi, carrello, pagamento, account ed email al cliente nella lingua dell'ordine.
+- **Richiede**: Starter Theme 1.0.15 o successivo, Starter Blocks 0.3.3 e, per modificare dal sito, Starter Live 0.2.3. Resta spento se WPML è attivo.
+- **Installazione**: scarica l'ultima [release](../../releases/latest) (`starter-lingue.zip`), caricala da *Plugin → Aggiungi nuovo → Carica*, attiva.
+- **Aggiornamenti**: il plugin controlla l'ultima release di questo repository (ogni 6 ore) e WordPress mostra la notifica normale. Per spegnerlo: `define( 'STARTER_LINGUE_UPDATE_REPO', '' );` in `wp-config.php`.

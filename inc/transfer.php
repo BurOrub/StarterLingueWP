@@ -1,6 +1,6 @@
 <?php
 /**
- * Esporta e importa: tutti i testi di una lingua in un file CSV, originale a sinistra e traduzione a destra.
+ * Esporta e importa: tutti i testi in un file CSV, l'originale e accanto una colonna per lingua (una sola o tutte insieme).
  *
  * Il file si manda a chi traduce e si ricarica da Personalizza → Opzioni → Traduzioni. Ogni riga ha un codice (ultima colonna) che dice
  * dove sta il testo: "t/nome" = Testi tradotti, "p/12/…" = contenuto 12. L'originale scritto nella riga deve essere ancora quello del
@@ -303,12 +303,40 @@ function starter_lingue_post_units( $original, $lang ) {
 	$add( 'titolo', __( 'Titolo', 'starter-lingue' ), $original->post_title, $tr ? $tr->post_title : '', $base ? $base['t'] : null, array( 'post', 'title' ) );
 	$add( 'riassunto', __( 'Riassunto', 'starter-lingue' ), $original->post_excerpt, $tr ? $tr->post_excerpt : '', $base ? $base['e'] : null, array( 'post', 'excerpt' ) );
 
+	// Indirizzo (la home non ne ha). Facoltativo: se resta vuoto nasce dal titolo tradotto. Alfabeti non latini: si leggono per esteso.
+	$slug = urldecode( $original->post_name );
+
+	if ( (int) get_option( 'page_on_front' ) !== $original->ID && starter_lingue_wordy( $slug ) ) {
+		$units[ "p/{$original->ID}/slug" ] = array(
+			'label'  => __( 'Indirizzo della pagina (facoltativo: vuoto = dal titolo)', 'starter-lingue' ),
+			'source' => $slug,
+			'value'  => $row ? urldecode( $row->slug ) : '',
+			'state'  => ! $row ? 'missing' : ( $row->slug_auto ? 'ready' : 'ok' ),
+			'at'     => array( 'slug' ),
+		);
+	}
+
 	foreach ( array(
 		'starter_eyebrow'       => __( 'Occhiello', 'starter-lingue' ),
 		'_yoast_wpseo_title'    => __( 'Titolo SEO', 'starter-lingue' ),
 		'_yoast_wpseo_metadesc' => __( 'Meta description', 'starter-lingue' ),
 	) as $key => $label ) {
 		$add( 'meta/' . $key, $label, (string) get_post_meta( $original->ID, $key, true ), $tr ? (string) get_post_meta( $tr->ID, $key, true ) : '', null, array( 'meta', $key ) );
+	}
+
+	// Descrizione di Yoast che manca anche nell'originale: la riga c'è lo stesso, vuota, così si può scrivere dal file.
+	$desc = "p/{$original->ID}/meta/_yoast_wpseo_metadesc";
+
+	if ( ! isset( $units[ $desc ] ) && defined( 'WPSEO_VERSION' ) && '' === trim( (string) get_post_meta( $original->ID, '_yoast_wpseo_metadesc', true ) ) ) {
+		$value = $tr ? starter_lingue_text_norm( (string) get_post_meta( $tr->ID, '_yoast_wpseo_metadesc', true ) ) : '';
+
+		$units[ $desc ] = array(
+			'label'  => __( 'Meta description', 'starter-lingue' ),
+			'source' => '',
+			'value'  => $value,
+			'state'  => '' === $value ? 'empty' : 'ok',
+			'at'     => array( 'meta', '_yoast_wpseo_metadesc' ),
+		);
 	}
 
 	// Campi della scheda.
@@ -395,38 +423,94 @@ function starter_lingue_transfer_posts( $lang ) {
 
 /* ------------------------------------------------------------------ Esporta */
 
-function starter_lingue_export_rows( $lang, $todo_only ) {
+function starter_lingue_export_rows( array $langs, $todo_only ) {
 	$labels = array(
 		'missing'  => __( 'Da tradurre', 'starter-lingue' ),
 		'same'     => __( 'Come l\'originale', 'starter-lingue' ),
+		'empty'    => __( 'Da scrivere', 'starter-lingue' ),
 		'outdated' => __( 'Da aggiornare', 'starter-lingue' ),
 		'ready'    => __( 'Già pronta', 'starter-lingue' ),
 		'ok'       => __( 'Tradotto', 'starter-lingue' ),
 	);
-	$rows   = array( array( __( 'Dove', 'starter-lingue' ), __( 'Stato', 'starter-lingue' ), starter_lingue_name( starter_lingue_default() ), starter_lingue_name( $lang ), 'starter-lingue:' . $lang . ':✓' ) ); // Il ✓ si rovina se il file viene salvato senza UTF-8: così l'importazione se ne accorge.
-	$add    = static function ( $code, $where, $source, $value, $state ) use ( &$rows, $labels, $todo_only ) {
-		if ( ( ! $todo_only || in_array( $state, array( 'missing', 'same', 'outdated' ), true ) ) && strlen( $source ) < STARTER_LINGUE_CELL && strlen( $value ) < STARTER_LINGUE_CELL ) {
-			$rows[] = array( $where, $labels[ $state ], $source, $value, $code );
+	$open   = array( 'missing', 'same', 'empty', 'outdated' );
+	$names  = array_combine( $langs, array_map( 'starter_lingue_name', $langs ) );
+
+	// Il ✓ si rovina se il file viene salvato senza UTF-8: così l'importazione se ne accorge.
+	$rows = array( array_merge( array( __( 'Dove', 'starter-lingue' ), __( 'Stato', 'starter-lingue' ), starter_lingue_name( starter_lingue_default() ) ), array_values( $names ), array( 'starter-lingue:' . implode( ',', $langs ) . ':✓' ) ) );
+
+	// Stesso testo nelle varie lingue = una riga sola. $found: codice e originale => [ codice, dove, originale, lingua => [ traduzione, stato ] ].
+	$flush = static function ( array $found ) use ( &$rows, $labels, $open, $names, $todo_only ) {
+		foreach ( $found as list( $code, $where, $source, $values ) ) {
+			$states = array_column( $values, 1 );
+			$todo   = array_filter(
+				$values,
+				static function ( $value ) use ( $open ) {
+					return in_array( $value[1], $open, true );
+				}
+			);
+
+			if ( ( $todo_only && ! $todo ) || max( array_map( 'strlen', array_merge( array( $source ), array_column( $values, 0 ) ) ) ) >= STARTER_LINGUE_CELL ) {
+				continue;
+			}
+
+			if ( 1 === count( array_unique( $states ) ) ) {
+				$state = $labels[ $states[0] ];
+			} elseif ( ! $todo ) {
+				$state = $labels['ok'];
+			} else {
+				$parts = array();
+
+				foreach ( $todo as $lang => $value ) {
+					$parts[] = $names[ $lang ] . ': ' . mb_strtolower( $labels[ $value[1] ] );
+				}
+
+				$state = implode( ', ', $parts );
+			}
+
+			$cells = array();
+
+			foreach ( array_keys( $names ) as $lang ) {
+				$cells[] = isset( $values[ $lang ] ) ? $values[ $lang ][0] : '';
+			}
+
+			$rows[] = array_merge( array( $where, $state, $source ), $cells, array( $code ) );
 		}
 	};
 
-	foreach ( starter_lingue_transfer_posts( $lang ) as $id ) {
-		$post = get_post( $id );
-		$type = get_post_type_object( $post->post_type );
-		$name = ( $type ? $type->labels->singular_name : $post->post_type ) . ' «' . $post->post_title . '» → ';
+	foreach ( array_unique( array_merge( ...array_map( 'starter_lingue_transfer_posts', $langs ) ) ) as $id ) {
+		$post  = get_post( $id );
+		$type  = get_post_type_object( $post->post_type );
+		$name  = ( $type ? $type->labels->singular_name : $post->post_type ) . ' «' . $post->post_title . '» → ';
+		$found = array();
 
-		foreach ( starter_lingue_post_units( $post, $lang ) as $code => $unit ) {
-			$add( $code, $name . $unit['label'], $unit['source'], $unit['value'], $unit['state'] );
+		foreach ( $langs as $lang ) {
+			foreach ( starter_lingue_post_units( $post, $lang ) as $code => $unit ) {
+				$key           = $code . "\n" . $unit['source'];
+				$found[ $key ] = isset( $found[ $key ] ) ? $found[ $key ] : array( $code, $name . $unit['label'], $unit['source'], array() );
+
+				$found[ $key ][3][ $lang ] = array( $unit['value'], $unit['state'] );
+			}
+		}
+
+		$flush( $found );
+	}
+
+	$found = array();
+
+	foreach ( $langs as $lang ) {
+		foreach ( starter_lingue_text_groups( $lang ) as $group ) {
+			foreach ( $group[1] as $name => $text ) {
+				list( $value, $state ) = starter_lingue_text_state( $name, $text, $lang );
+
+				$key           = $name . "\n" . $text['source'];
+				$found[ $key ] = isset( $found[ $key ] ) ? $found[ $key ] : array( 't/' . $name, $group[0] . ( '' !== $text['label'] ? ' → ' . $text['label'] : '' ), $text['source'], array() );
+
+				$found[ $key ][3][ $lang ] = array( 'ready' === $state ? $text['default'] : $value, $state );
+			}
 		}
 	}
 
-	foreach ( starter_lingue_text_groups( $lang ) as $group ) {
-		foreach ( $group[1] as $name => $text ) {
-			list( $value, $state ) = starter_lingue_text_state( $name, $text, $lang );
-
-			$add( 't/' . $name, $group[0] . ( '' !== $text['label'] ? ' → ' . $text['label'] : '' ), $text['source'], 'ready' === $state ? $text['default'] : $value, $state );
-		}
-	}
+	$flush( $found );
 
 	return $rows;
 }
@@ -436,9 +520,10 @@ add_action(
 	static function () {
 		check_admin_referer( 'starter_lingue_esporta' );
 
-		$lang = isset( $_GET['lingua'] ) ? sanitize_key( $_GET['lingua'] ) : '';
+		// Senza lingua: tutte insieme, una colonna per ognuna.
+		$langs = isset( $_GET['lingua'] ) ? array_values( array_intersect( starter_lingue_others(), array( sanitize_key( $_GET['lingua'] ) ) ) ) : starter_lingue_others();
 
-		if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_pages' ) || ! in_array( $lang, starter_lingue_others(), true ) ) {
+		if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_pages' ) || ! $langs ) {
 			wp_die( esc_html__( 'Non puoi esportare le traduzioni.', 'starter-lingue' ), 403 );
 		}
 
@@ -448,13 +533,13 @@ add_action(
 		$todo = ! empty( $_GET['mancanti'] );
 		$rows = starter_lingue_with(
 			starter_lingue_default(),
-			static function () use ( $lang, $todo ) {
-				return starter_lingue_export_rows( $lang, $todo );
+			static function () use ( $langs, $todo ) {
+				return starter_lingue_export_rows( $langs, $todo );
 			}
 		);
 
 		if ( count( $rows ) < 2 ) {
-			wp_die( esc_html__( 'Non c\'è niente da tradurre o aggiornare: questa lingua è completa.', 'starter-lingue' ), esc_html__( 'Traduzioni complete', 'starter-lingue' ), array( 'response' => 200 ) );
+			wp_die( esc_html__( 'Non c\'è niente da tradurre o aggiornare: le traduzioni sono complete.', 'starter-lingue' ), esc_html__( 'Traduzioni complete', 'starter-lingue' ), array( 'response' => 200 ) );
 		}
 
 		$file = starter_lingue_csv_write( $rows );
@@ -465,7 +550,7 @@ add_action(
 
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="traduzioni-' . $lang . '-' . sanitize_title( get_bloginfo( 'name' ) ) . '-' . wp_date( 'Y-m-d' ) . ( $todo ? '-da-tradurre' : '' ) . '.csv"' );
+		header( 'Content-Disposition: attachment; filename="traduzioni-' . implode( '-', $langs ) . '-' . sanitize_title( get_bloginfo( 'name' ) ) . '-' . wp_date( 'Y-m-d' ) . ( $todo ? '-da-tradurre' : '' ) . '.csv"' );
 		header( 'Content-Length: ' . strlen( $file ) );
 		echo $file; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
@@ -484,21 +569,30 @@ function starter_lingue_import_pick( array $lines, array $units ) {
 	$done = array();
 	$by   = array();
 
+	// Un indirizzo si accoppia solo con un indirizzo ("contatti" può essere anche un testo).
+	$kind = static function ( $code ) {
+		return preg_match( '#^p/\d+/slug$#', $code ) ? 'slug|' : '|';
+	};
+
 	foreach ( $units as $code => $unit ) {
-		$by[ $unit['source'] ][] = $code;
+		if ( '' !== $unit['source'] ) {
+			$by[ $kind( $code ) . $unit['source'] ][] = $code;
+		}
 	}
 
 	foreach ( $lines as $code => list( $source, $value ) ) {
-		if ( isset( $units[ $code ] ) && $units[ $code ]['source'] === $source ) {
+		// Originale vuoto nel file o sul sito (descrizione di Yoast): non c'è niente che possa essere cambiato.
+		if ( isset( $units[ $code ] ) && ( $units[ $code ]['source'] === $source || '' === $source || '' === $units[ $code ]['source'] ) ) {
 			$done[ $code ] = $value;
 			unset( $lines[ $code ] );
 		}
 	}
 
-	foreach ( $lines as list( $source, $value ) ) {
+	foreach ( $lines as $from => list( $source, $value ) ) {
 		$found = false;
+		$like  = $kind( $from ) . $source;
 
-		foreach ( isset( $by[ $source ] ) ? $by[ $source ] : array() as $code ) {
+		foreach ( isset( $by[ $like ] ) ? $by[ $like ] : array() as $code ) {
 			$found = true;
 
 			if ( ! isset( $done[ $code ] ) ) {
@@ -511,6 +605,17 @@ function starter_lingue_import_pick( array $lines, array $units ) {
 
 	foreach ( $done as $code => $value ) {
 		// Il confronto va fatto col testo come verrebbe salvato, non con quello scritto nel file.
+		if ( isset( $units[ $code ]['at'] ) && 'slug' === $units[ $code ]['at'][0] ) {
+			$value = urldecode( sanitize_title( $value ) );
+
+			if ( '' === $value || $value === $units[ $code ]['value'] ) {
+				continue;
+			}
+
+			$todo[ $code ] = $value; // Anche uguale all'originale: un indirizzo può esserlo.
+			continue;
+		}
+
 		if ( isset( $units[ $code ]['at'] ) && ! in_array( $units[ $code ]['at'][0], array( 'meta', 'campo' ), true ) ) {
 			$value = starter_lingue_html_safe( $value, $units[ $code ]['source'] );
 		}
@@ -561,6 +666,8 @@ function starter_lingue_import_post( $original, $lang, array $lines ) {
 			$seen[]                   = 'post|' . $at[1][0];
 		} elseif ( 'meta' === $at[0] ) {
 			update_post_meta( $tr->ID, $at[1], wp_slash( sanitize_textarea_field( $value ) ) );
+		} elseif ( 'slug' === $at[0] ) {
+			starter_lingue_set_slug( $tr->ID, $value, false );
 		} elseif ( 'campo' === $at[0] ) {
 			$fields[ $at[1] ] = $value;
 		} else {
@@ -630,28 +737,75 @@ function starter_lingue_import_post( $original, $lang, array $lines ) {
 }
 
 /**
- * Importa le righe di un foglio. Con $dry conta soltanto.
+ * Importa un file esportato, con una o più lingue. Con $dry conta soltanto.
  *
- * @return array|WP_Error lang, testi, contenuti, nuovi, persi, errori.
+ * @return array|WP_Error Una voce per lingua accesa (vedi starter_lingue_import_lang()), "spente"
+ * (le lingue del file che il sito non ha) e "originali" (descrizioni di Yoast aggiunte ai contenuti originali).
  */
 function starter_lingue_import( array $rows, $dry ) {
-	$head = trim( (string) ( $rows[0][4] ?? '' ) );
+	$head  = array_map( 'trim', isset( $rows[0] ) ? $rows[0] : array() );
+	$last  = count( $head ) - 1;
+	$langs = preg_match( '/^starter-lingue:([a-z,]+):/', $last > 3 ? $head[ $last ] : '', $m ) ? explode( ',', $m[1] ) : array();
 
-	if ( 0 !== strpos( $head, 'starter-lingue:' ) ) {
-		return new WP_Error( 'starter_lingue', __( 'Questo file non viene da "Esporta", oppure è stata cancellata la prima riga o l\'ultima colonna.', 'starter-lingue' ) );
+	if ( ! $langs || 3 + count( $langs ) !== $last ) {
+		return new WP_Error( 'starter_lingue', __( 'Questo file non viene da "Esporta", oppure sono state tolte la prima riga o delle colonne.', 'starter-lingue' ) );
 	}
 
-	$lang = sanitize_key( explode( ':', $head )[1] );
+	$on  = array_intersect( $langs, starter_lingue_others() );
+	$out = array(
+		'spente'    => array_diff( $langs, $on ),
+		'originali' => 0,
+	);
 
-	if ( ! in_array( $lang, starter_lingue_others(), true ) ) {
-		/* translators: %s: lingua. */
-		return new WP_Error( 'starter_lingue', sprintf( __( 'Il file è in %s, ma questa lingua non è accesa.', 'starter-lingue' ), starter_lingue_name( $lang ) ) );
+	if ( ! $on ) {
+		/* translators: %s: lingue. */
+		return new WP_Error( 'starter_lingue', sprintf( __( 'Nel file c\'è: %s. Sul sito non è accesa.', 'starter-lingue' ), implode( ', ', array_map( 'starter_lingue_name', $langs ) ) ) );
 	}
 
+	// L'importazione non tocca mai gli originali, tranne la descrizione di Yoast dove manca: se nel file è stata scritta, si aggiunge.
+	foreach ( array_slice( $rows, 1 ) as $row ) {
+		$text = sanitize_textarea_field( $row[2] ?? '' );
+
+		if ( '' === $text || ! preg_match( '#^p/(\d+)/meta/_yoast_wpseo_metadesc$#', trim( $row[ $last ] ?? '' ), $m ) ) {
+			continue;
+		}
+
+		$post = get_post( (int) $m[1] );
+
+		if ( ! $post || ! in_array( $post->post_type, starter_lingue_types(), true ) || 'trash' === $post->post_status || ! current_user_can( 'edit_post', $post->ID ) || '' !== trim( (string) get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true ) ) ) {
+			continue;
+		}
+
+		++$out['originali'];
+
+		if ( ! $dry ) {
+			update_post_meta( $post->ID, '_yoast_wpseo_metadesc', wp_slash( $text ) );
+			wp_update_post( array( 'ID' => $post->ID ) ); // Yoast aggiorna i suoi dati solo quando il contenuto si salva.
+		}
+	}
+
+	foreach ( $on as $i => $lang ) {
+		$lines = array();
+
+		foreach ( array_slice( $rows, 1 ) as $row ) {
+			$lines[] = array( $row[ $last ] ?? '', $row[2] ?? '', $row[ 3 + $i ] ?? '' );
+		}
+
+		$out[ $lang ] = starter_lingue_import_lang( $lang, $lines, $dry );
+	}
+
+	if ( ! $dry && ( $out['originali'] || array_sum( array_column( array_intersect_key( $out, array_flip( $on ) ), 'testi' ) ) ) ) {
+		do_action( 'litespeed_purge_all' );
+	}
+
+	return $out;
+}
+
+/* Una lingua. $lines: [ codice, originale, traduzione ]. Restituisce testi, contenuti, nuovi, persi, errori. */
+function starter_lingue_import_lang( $lang, array $lines, $dry ) {
 	$posts = array();
 	$texts = array();
 	$out   = array(
-		'lang'      => $lang,
 		'testi'     => 0,
 		'contenuti' => 0,
 		'nuovi'     => 0,
@@ -659,9 +813,9 @@ function starter_lingue_import( array $rows, $dry ) {
 		'errori'    => array(),
 	);
 
-	foreach ( array_slice( $rows, 1 ) as $row ) {
-		$code  = trim( (string) ( $row[4] ?? '' ) );
-		$line  = array( starter_lingue_text_norm( $row[2] ?? '' ), starter_lingue_text_norm( $row[3] ?? '' ) );
+	foreach ( $lines as list( $code, $source, $value ) ) {
+		$code = trim( $code );
+		$line = array( starter_lingue_text_norm( $source ), starter_lingue_text_norm( $value ) );
 
 		if ( '' === $code || '' === $line[1] ) {
 			continue; // Casella lasciata vuota: resta tutto com'è.
@@ -674,16 +828,16 @@ function starter_lingue_import( array $rows, $dry ) {
 		}
 	}
 
-	foreach ( $posts as $id => $lines ) {
+	foreach ( $posts as $id => $mine ) {
 		$original = get_post( $id );
 
 		if ( ! $original || ! in_array( $original->post_type, starter_lingue_types(), true ) || 'trash' === $original->post_status ) {
-			$out['persi'] += count( $lines );
+			$out['persi'] += count( $mine );
 			continue;
 		}
 
 		$has                 = isset( starter_lingue_rows( $id )[ $lang ] );
-		list( $todo, $lost ) = starter_lingue_import_pick( $lines, starter_lingue_post_units( $original, $lang ) );
+		list( $todo, $lost ) = starter_lingue_import_pick( $mine, starter_lingue_post_units( $original, $lang ) );
 		$out['persi']       += $lost;
 
 		if ( ! $todo ) {
@@ -691,7 +845,7 @@ function starter_lingue_import( array $rows, $dry ) {
 		}
 
 		if ( ! $dry ) {
-			$done = starter_lingue_import_post( $original, $lang, $lines );
+			$done = starter_lingue_import_post( $original, $lang, $mine );
 
 			if ( is_wp_error( $done ) ) {
 				$out['errori'][] = $original->post_title . ': ' . $done->get_error_message();
@@ -733,10 +887,6 @@ function starter_lingue_import( array $rows, $dry ) {
 		}
 	}
 
-	if ( ! $dry && $out['testi'] ) {
-		do_action( 'litespeed_purge_all' );
-	}
-
 	return $out;
 }
 
@@ -771,29 +921,45 @@ add_action(
 			wp_send_json_error( $done->get_error_message(), 400 );
 		}
 
-		$say = array();
+		$off  = $done['spente'];
+		$base = $done['originali'];
+		$done = array_diff_key( $done, array( 'spente' => 0, 'originali' => 0 ) );
+		$sum  = static function ( $key ) use ( $done ) {
+			return array_sum( array_column( $done, $key ) );
+		};
+		$say  = $sum( 'testi' ) + $base ? array() : array( __( 'Niente da importare: il sito ha già questi testi.', 'starter-lingue' ) );
 
-		if ( ! $done['testi'] ) {
-			$say[] = __( 'Niente da importare: il sito ha già questi testi.', 'starter-lingue' );
-		} else {
-			/* translators: 1: quanti testi, 2: lingua. */
-			$say[] = sprintf( $dry ? _n( '%1$d testo da aggiornare in %2$s.', '%1$d testi da aggiornare in %2$s.', $done['testi'], 'starter-lingue' ) : _n( '%1$d testo importato in %2$s.', '%1$d testi importati in %2$s.', $done['testi'], 'starter-lingue' ), $done['testi'], mb_strtolower( starter_lingue_name( $done['lang'] ) ) );
+		foreach ( $done as $lang => $result ) {
+			if ( $result['testi'] ) {
+				/* translators: 1: quanti testi, 2: lingua. */
+				$say[] = sprintf( $dry ? _n( '%1$d testo da aggiornare in %2$s.', '%1$d testi da aggiornare in %2$s.', $result['testi'], 'starter-lingue' ) : _n( '%1$d testo importato in %2$s.', '%1$d testi importati in %2$s.', $result['testi'], 'starter-lingue' ), $result['testi'], mb_strtolower( starter_lingue_name( $lang ) ) );
+			}
 		}
 
-		if ( $done['nuovi'] ) {
+		if ( $base ) {
+			/* translators: 1: quante descrizioni, 2: lingua principale. */
+			$say[] = sprintf( _n( '%1$d descrizione di Yoast che mancava in %2$s.', '%1$d descrizioni di Yoast che mancavano in %2$s.', $base, 'starter-lingue' ), $base, mb_strtolower( starter_lingue_name( starter_lingue_default() ) ) );
+		}
+
+		if ( $sum( 'nuovi' ) ) {
 			/* translators: %d: quante traduzioni. */
-			$say[] = sprintf( _n( '%d traduzione nuova, in bozza: la pubblichi tu quando vuoi.', '%d traduzioni nuove, in bozza: le pubblichi tu quando vuoi.', $done['nuovi'], 'starter-lingue' ), $done['nuovi'] );
+			$say[] = sprintf( _n( '%d pagina nuova, in bozza: la pubblichi tu quando vuoi.', '%d pagine nuove, in bozza: le pubblichi tu quando vuoi.', $sum( 'nuovi' ), 'starter-lingue' ), $sum( 'nuovi' ) );
 		}
 
-		if ( $done['persi'] ) {
+		if ( $sum( 'persi' ) ) {
 			/* translators: %d: quante righe. */
-			$say[] = sprintf( _n( '%d riga saltata: l\'originale nel frattempo è cambiato o non c\'è più.', '%d righe saltate: l\'originale nel frattempo è cambiato o non c\'è più.', $done['persi'], 'starter-lingue' ), $done['persi'] );
+			$say[] = sprintf( _n( '%d testo saltato: l\'originale nel frattempo è cambiato o non c\'è più.', '%d testi saltati: l\'originale nel frattempo è cambiato o non c\'è più.', $sum( 'persi' ), 'starter-lingue' ), $sum( 'persi' ) );
+		}
+
+		if ( $off ) {
+			/* translators: %s: lingue. */
+			$say[] = sprintf( __( 'Colonne saltate, lingua non accesa: %s.', 'starter-lingue' ), implode( ', ', array_map( 'starter_lingue_name', $off ) ) );
 		}
 
 		wp_send_json_success(
 			array(
-				'testo' => implode( ' ', array_merge( $say, $done['errori'] ) ),
-				'testi' => $done['testi'],
+				'testo' => implode( ' ', array_merge( $say, ...array_values( array_column( $done, 'errori' ) ) ) ),
+				'testi' => $sum( 'testi' ) + $base,
 			)
 		);
 	}
@@ -809,8 +975,16 @@ add_action(
 
 			public function render_content() {
 				echo '<div class="starter-lingue-io" style="border-top:1px solid #dcdcde;margin-top:8px;padding-top:14px"><span class="customize-control-title">' . esc_html__( 'Esporta', 'starter-lingue' ) . '</span>';
-				echo '<span class="description customize-control-description">' . esc_html__( 'Un file CSV con tutti i testi, da mandare a chi traduce o da tenere come copia.', 'starter-lingue' ) . '</span>';
+				echo '<span class="description customize-control-description">' . esc_html__( 'Un file CSV con tutti i testi del sito e le traduzioni che ci sono già, da mandare a chi traduce.', 'starter-lingue' ) . '</span>';
 				echo '<p style="margin:8px 0"><label><input type="checkbox" data-mancanti> ' . esc_html__( 'Solo quelli da tradurre o aggiornare', 'starter-lingue' ) . '</label></p>';
+
+				if ( count( starter_lingue_others() ) > 1 ) {
+					printf(
+						'<p style="margin:0 0 8px"><a class="button button-primary" data-esporta href="%s">%s</a></p>',
+						esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=starter_lingue_esporta' ), 'starter_lingue_esporta' ) ),
+						esc_html__( 'Tutte le lingue', 'starter-lingue' )
+					);
+				}
 
 				foreach ( starter_lingue_others() as $code ) {
 					printf(
@@ -821,8 +995,9 @@ add_action(
 					);
 				}
 
+				echo '<p class="description" style="margin:8px 0 0"><strong>' . esc_html__( 'Importante:', 'starter-lingue' ) . '</strong> ' . esc_html__( 'chi traduce compila la colonna della sua lingua e salva il file come "CSV UTF-8". Con gli altri formati accenti e alfabeti diversi si rovinano.', 'starter-lingue' ) . '</p>';
 				echo '<span class="customize-control-title" style="margin-top:16px">' . esc_html__( 'Importa', 'starter-lingue' ) . '</span>';
-				echo '<span class="description customize-control-description">' . esc_html__( 'Ricarica il file compilato. Prima di cambiare qualcosa ti dico che cosa ho trovato.', 'starter-lingue' ) . '</span>';
+				echo '<span class="description customize-control-description">' . esc_html__( 'Ricarica il file compilato: le pagine che mancano si creano in bozza, le altre si aggiornano. Prima di cambiare qualcosa ti dico che cosa ho trovato.', 'starter-lingue' ) . '</span>';
 				echo '<p style="margin:8px 0"><label><span class="screen-reader-text">' . esc_html__( 'File CSV da importare', 'starter-lingue' ) . '</span><input type="file" accept=".csv,text/csv" data-file style="max-width:100%"></label></p>';
 				echo '<p data-esito role="status" style="margin:8px 0"></p>';
 				echo '<button type="button" class="button button-primary" data-conferma hidden>' . esc_html__( 'Importa', 'starter-lingue' ) . '</button></div>';

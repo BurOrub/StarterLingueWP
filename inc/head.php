@@ -85,3 +85,14 @@ for(var i=0;i<l.length;i++){var g=String(l[i]).slice(0,2).toLowerCase();if(g===d
 	},
 	2
 );
+
+/* Lingue da destra a sinistra (arabo). */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_rtl() ) {
+			wp_enqueue_style( 'starter-lingue-rtl', STARTER_LINGUE_URL . 'assets/rtl.css', array(), (string) filemtime( STARTER_LINGUE_DIR . 'assets/rtl.css' ) );
+		}
+	},
+	99
+);

@@ -1,0 +1,65 @@
+/* Arabo: la pagina si legge da destra. Griglie e testi si girano da soli; qui solo quello che il tema fissa da sinistra. Nelle altre lingue non si carica. */
+
+/* Elementi nascosti fuori schermo: a sinistra allargherebbero la pagina. */
+.skip-link:not(:focus),
+.form-hp {
+	left: auto;
+	right: auto;
+	inset-inline-start: 0;
+	clip-path: inset(50%);
+	pointer-events: none;
+}
+
+.skip-link:not(:focus) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+}
+
+/* Scrittura legata: lo spazio tra le lettere la spezza. */
+*,
+::before,
+::after {
+	letter-spacing: 0 !important;
+}
+
+/* Caroselli e testi che scorrono: gli script contano lo spostamento da sinistra; il contenuto resta da destra. */
+.topbar__track,
+.reviews__track,
+[data-slider-track],
+.project-carousel__track,
+.project-hscreen__track,
+.project-hcar__track,
+.project-card__marquee-track,
+.immobile-gallery__track,
+.immobile-plan__track {
+	direction: ltr;
+}
+
+.topbar__track > *,
+.reviews__track > *,
+[data-slider-track] > *,
+.project-carousel__track > *,
+.project-hscreen__track > *,
+.project-hcar__track > *,
+.project-card__marquee-track > *,
+.immobile-gallery__track > *,
+.immobile-plan__track > * {
+	direction: rtl;
+}
+
+/* Numeri di telefono, email e indirizzi web: si leggono sempre da sinistra. */
+a[href^="tel:"],
+a[href^="mailto:"] {
+	unicode-bidi: plaintext;
+}
+
+/* Frecce dei caroselli: indietro a sinistra, avanti a destra, come si muovono le immagini. */
+.slider-block__arrows,
+.immobile-gallery__arrows,
+.immobile-plan__arrows,
+.reviews__controls,
+.hero-slideshow__nav {
+	direction: ltr;
+}

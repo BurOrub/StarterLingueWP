@@ -28,6 +28,9 @@ function starter_lingue_catalog() {
 			'cs' => array( 'cs_CZ', 'Čeština', 'Ceco' ),
 			'sv' => array( 'sv_SE', 'Svenska', 'Svedese' ),
 			'da' => array( 'da_DK', 'Dansk', 'Danese' ),
+			'zh' => array( 'zh_CN', '中文', 'Cinese' ),
+			'ja' => array( 'ja', '日本語', 'Giapponese' ),
+			'ar' => array( 'ar', 'العربية', 'Arabo' ),
 		)
 	);
 }
@@ -160,6 +163,9 @@ function starter_lingue_flag( $code ) {
 		'cs' => '<path fill="#d7141a" d="M0 0h24v16H0z"/><path fill="#fff" d="M0 0h24v8H0z"/><path fill="#11457e" d="M0 0l12 8L0 16z"/>',
 		'sv' => '<path fill="#006aa7" d="M0 0h24v16H0z"/><path fill="#fecc00" d="M7 0h3v16H7zM0 6.5h24v3H0z"/>',
 		'da' => '<path fill="#c8102e" d="M0 0h24v16H0z"/><path fill="#fff" d="M7 0h2.4v16H7zM0 6.8h24v2.4H0z"/>',
+		'zh' => '<path fill="#ee1c25" d="M0 0h24v16H0z"/><path fill="#ff0" d="M4.00 1.60L4.54 3.26L6.28 3.26L4.87 4.28L5.41 5.94L4.00 4.92L2.59 5.94L3.13 4.28L1.72 3.26L3.46 3.26zM7.31 2.01L7.70 1.57L7.40 1.07L7.93 1.30L8.31 0.86L8.26 1.44L8.80 1.67L8.23 1.80L8.18 2.38L7.88 1.88zM8.81 3.31L9.33 3.06L9.25 2.48L9.65 2.90L10.17 2.64L9.90 3.16L10.31 3.57L9.73 3.47L9.46 3.99L9.38 3.41zM8.83 5.38L9.41 5.36L9.57 4.80L9.77 5.35L10.35 5.33L9.89 5.68L10.09 6.23L9.61 5.91L9.15 6.26L9.31 5.70zM7.38 6.70L7.92 6.91L8.28 6.45L8.26 7.03L8.80 7.24L8.24 7.39L8.21 7.97L7.89 7.49L7.33 7.64L7.69 7.19z"/>',
+		'ja' => '<path fill="#fff" d="M0 0h24v16H0z"/><circle cx="12" cy="8" r="4.8" fill="#bc002d"/>',
+		'ar' => $h( '#000', '#fff', '#149954' ) . '<path fill="#e4312b" d="M0 0l8 8-8 8z"/>', // Palestina.
 		'en' => '<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#c8102e" stroke-width="1.4" d="M0 0l24 16M24 0L0 16"/><path fill="#fff" d="M9.3 0h5.4v16H9.3zM0 5.3h24v5.4H0z"/><path fill="#c8102e" d="M10.4 0h3.2v16h-3.2zM0 6.4h24v3.2H0z"/>',
 	);
 

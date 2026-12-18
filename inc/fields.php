@@ -345,7 +345,7 @@ add_filter(
 		$like  = '%' . $wpdb->esc_like( $word ) . '%';
 		$terms = array();
 
-		foreach ( array( 'tipologia', 'contratto', 'zona' ) as $taxonomy ) {
+		foreach ( array( 'tipologia', 'contratto', 'zona', 'stato_lavori' ) as $taxonomy ) {
 			$found = taxonomy_exists( $taxonomy ) ? get_terms( array( 'taxonomy' => $taxonomy ) ) : array();
 
 			foreach ( is_array( $found ) ? $found : array() as $term ) {

@@ -343,7 +343,7 @@ add_action(
 add_filter(
 	'rest_request_before_callbacks',
 	static function ( $response, $handler, $request ) {
-		if ( ! is_wp_error( $response ) && preg_match( '#^/wp/v2/starter_tr(/|$)#', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
+		if ( ! is_wp_error( $response ) && preg_match( '#^/wp/v2/starter_tr(/|$)#i', $request->get_route() ) && ! current_user_can( 'edit_pages' ) ) {
 			return new WP_Error( 'rest_forbidden', __( 'Non puoi leggere questo contenuto.', 'starter-lingue' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 

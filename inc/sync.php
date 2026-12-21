@@ -1427,6 +1427,15 @@ add_action(
 			update_option( 'starter_lingue_db', 2 );
 			starter_lingue_upgrade_base();
 		}
+
+		// Fino alla 0.5.7 la ricerca trovava anche l'indirizzo degli immobili che mostrano solo la zona: si rifanno una volta i loro testi.
+		if ( (int) get_option( 'starter_lingue_db' ) < 3 ) {
+			update_option( 'starter_lingue_db', 3 );
+
+			global $wpdb;
+
+			array_map( 'starter_lingue_search_index', $wpdb->get_col( 'SELECT DISTINCT t.original_id FROM ' . starter_lingue_table() . " t INNER JOIN {$wpdb->postmeta} m ON m.post_id = t.original_id AND m.meta_key = 'posizione_tipo' AND m.meta_value = 'zona'" ) ); // phpcs:ignore WordPress.DB
+		}
 	},
 	20
 );

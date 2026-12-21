@@ -43,7 +43,8 @@ return array(
 <p>No: se WPML è attivo, Orub Lingue resta spento per non fare doppio lavoro.</p>
 <h4>Funziona con altri temi?</h4>
 <p>È pensato per Orub Starter Theme e ne usa le funzioni.</p>',
-		'changelog'    => '<h4>0.5.7</h4><ul><li>La ricerca degli immobili comprende lo Stato dei lavori tradotto.</li></ul>
+		'changelog'    => '<h4>0.5.8</h4><ul><li>Gli indirizzi degli immobili con "solo la zona" non si trovano più con la ricerca nelle traduzioni.</li><li>I link scritti nei testi verso Blog, Shop e pagine figlie del Portfolio portano alla pagina nella lingua giusta.</li><li>Arabo: direzione del testo corretta anche senza pacchetto lingua.</li><li>Bozze di traduzione e contenuti con password meglio protetti.</li></ul>
+<h4>0.5.7</h4><ul><li>La ricerca degli immobili comprende lo Stato dei lavori tradotto.</li></ul>
 <h4>0.5.6</h4><ul><li>Finestra dei dettagli completa, in italiano e in inglese: descrizione, installazione, domande frequenti e novità.</li></ul>
 <h4>0.5.5</h4><ul><li>Bandierine nella barra nera del pannello per vedere solo le voci tradotte in una lingua.</li><li>Nuovo nome Orub Lingue, con icona e banner.</li></ul>
 <h4>0.5.4</h4><ul><li>Esporta e importa con una colonna per lingua, anche tutte insieme, compresi indirizzi e descrizioni di Yoast.</li></ul>
@@ -84,7 +85,8 @@ return array(
 <p>No: when WPML is active, Orub Lingue stays off so the two do not clash.</p>
 <h4>Does it work with other themes?</h4>
 <p>It is made for Orub Starter Theme and uses its functions.</p>',
-		'changelog'    => '<h4>0.5.7</h4><ul><li>Property search includes the translated construction status.</li></ul>
+		'changelog'    => '<h4>0.5.8</h4><ul><li>Addresses of properties showing "only the area" can no longer be found through the translated search.</li><li>Links in texts to Blog, Shop and Portfolio child pages go to the page in the right language.</li><li>Arabic: correct text direction even without the language pack.</li><li>Better protection for draft translations and password-protected content.</li></ul>
+<h4>0.5.7</h4><ul><li>Property search includes the translated construction status.</li></ul>
 <h4>0.5.6</h4><ul><li>Complete details window, in Italian and English: description, installation, FAQ and changes.</li></ul>
 <h4>0.5.5</h4><ul><li>Flags in the admin bar to see only the items translated into one language.</li><li>New name Orub Lingue, with icon and banner.</li></ul>
 <h4>0.5.4</h4><ul><li>Export and import with one column per language, also all together, addresses and Yoast descriptions included.</li></ul>

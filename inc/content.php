@@ -253,7 +253,7 @@ add_filter(
 		return $where ? $wpdb->prepare(
 			" AND {$wpdb->posts}.ID IN ( SELECT slt.original_id FROM " . starter_lingue_table() . " slt INNER JOIN {$wpdb->posts} slq ON slq.ID = slt.translation_id WHERE slt.lang = %s AND slq.post_status = 'publish'", // phpcs:ignore WordPress.DB
 			starter_lingue_current()
-		) . $where . ' ) ' : $search;
+		) . $where . ' ) ' . ( is_user_logged_in() ? '' : " AND ( {$wpdb->posts}.post_password = '' ) " ) : $search; // Come fa WordPress: i contenuti con password non si trovano.
 	},
 	10,
 	2
@@ -365,7 +365,7 @@ add_filter(
 add_filter(
 	'rest_request_before_callbacks',
 	static function ( $response, $handler, $request ) {
-		if ( is_wp_error( $response ) || '/starter-live/v1/save' !== $request->get_route() ) {
+		if ( is_wp_error( $response ) || '/starter-live/v1/save' !== strtolower( $request->get_route() ) ) {
 			return $response;
 		}
 

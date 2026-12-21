@@ -267,7 +267,10 @@ function starter_lingue_fields_save( $row, array $values ) {
 		// Un campo non toccato e cambiato nell'originale resta "da aggiornare".
 		$source        = 'outdated' === $state[ $key ][1] && ! isset( $values[ $key ] ) ? starter_lingue_fields_saved( (int) $row->translation_id )[ $key ][0] : $field['source'];
 		$saved[ $key ] = array( $source, $value );
-		$plain[]       = wp_strip_all_tags( '' !== $value ? $value : ( 'ready' === $state[ $key ][1] ? $state[ $key ][0] : $field['source'] ) );
+
+		if ( 'indirizzo' !== $key || 'zona' !== get_post_meta( (int) $row->original_id, 'posizione_tipo', true ) ) { // Indirizzo riservato: non si trova cercando.
+			$plain[] = wp_strip_all_tags( '' !== $value ? $value : ( 'ready' === $state[ $key ][1] ? $state[ $key ][0] : $field['source'] ) );
+		}
 	}
 
 	update_post_meta( (int) $row->translation_id, STARTER_LINGUE_FIELDS, wp_slash( $saved ) );
@@ -450,6 +453,24 @@ add_action(
 	20
 );
 
+/* Rifà i testi in cui cerca la ricerca, per ogni lingua di un contenuto. */
+function starter_lingue_search_index( $post_id ) {
+	$raw  = starter_lingue_fields_of( $post_id );
+	$zone = 'zona' === get_post_meta( $post_id, 'posizione_tipo', true );
+
+	foreach ( $raw ? starter_lingue_rows( $post_id ) : array() as $row ) {
+		$plain = array();
+
+		foreach ( starter_lingue_fields_state( $post_id, (int) $row->translation_id, $row->lang ) as $key => $state ) {
+			if ( 'indirizzo' !== $key || ! $zone ) { // Indirizzo riservato: non si trova cercando.
+				$plain[] = wp_strip_all_tags( '' !== $state[0] ? $state[0] : $raw[ $key ]['source'] );
+			}
+		}
+
+		update_post_meta( (int) $row->translation_id, STARTER_LINGUE_SEARCH, wp_slash( implode( "\n", $plain ) ) );
+	}
+}
+
 /* Cambia l'originale: la copia usata dalla ricerca si rifà, e le traduzioni si vedono "da aggiornare" se serve. */
 add_action(
 	'save_post',
@@ -458,17 +479,7 @@ add_action(
 			return;
 		}
 
-		$raw = starter_lingue_fields_of( $post_id );
-
-		foreach ( $raw ? starter_lingue_rows( $post_id ) : array() as $row ) {
-			$plain = array();
-
-			foreach ( starter_lingue_fields_state( $post_id, (int) $row->translation_id, $row->lang ) as $key => $state ) {
-				$plain[] = wp_strip_all_tags( '' !== $state[0] ? $state[0] : $raw[ $key ]['source'] );
-			}
-
-			update_post_meta( (int) $row->translation_id, STARTER_LINGUE_SEARCH, wp_slash( implode( "\n", $plain ) ) );
-		}
+		starter_lingue_search_index( $post_id );
 	},
 	99,
 	2

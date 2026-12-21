@@ -86,7 +86,15 @@ for(var i=0;i<l.length;i++){var g=String(l[i]).slice(0,2).toLowerCase();if(g===d
 	2
 );
 
-/* Lingue da destra a sinistra (arabo). */
+/* Lingue da destra a sinistra (arabo). WordPress lo sa dal suo pacchetto della lingua: se non è installato, glielo si dice qui. */
+add_action(
+	'after_setup_theme',
+	static function () {
+		if ( 'ar' === starter_lingue_current() && isset( $GLOBALS['wp_locale'] ) ) {
+			$GLOBALS['wp_locale']->text_direction = 'rtl';
+		}
+	}
+);
 add_action(
 	'wp_enqueue_scripts',
 	static function () {

@@ -241,7 +241,16 @@ function starter_lingue_localize_url( $url, $lang = null ) {
 		$id     = starter_lingue_with(
 			starter_lingue_default(),
 			static function () use ( $home, $path ) {
-				return url_to_postid( $home . $path );
+				$found = url_to_postid( $home . $path );
+
+				if ( $found ) {
+					return $found;
+				}
+
+				// url_to_postid() non riconosce la pagina del blog, quella del negozio e le pagine sotto un indirizzo usato anche da altri contenuti (/portfolio/…).
+				$page = get_page_by_path( trim( rawurldecode( $path ), '/' ) );
+
+				return $page && 'publish' === $page->post_status ? $page->ID : 0;
 			}
 		);
 		$target = $id ? starter_lingue_permalink( $id, $lang ) : starter_lingue_term_url_from( trim( $path, '/' ), $lang );

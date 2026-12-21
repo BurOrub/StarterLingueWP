@@ -283,7 +283,16 @@ function starter_lingue_wc_products() {
 
 /* ------------------------------------------------------------------ Testi delle impostazioni di WooCommerce */
 
-/* Opzioni con un testo che si vede sul sito. */
+/* Opzioni con un testo che si vede sul sito; le etichette per il pannello sono in starter_lingue_wc_options(), che si può usare solo dopo "init". */
+const STARTER_LINGUE_WC_OPTIONS = array(
+	'woocommerce_checkout_privacy_policy_text',
+	'woocommerce_registration_privacy_policy_text',
+	'woocommerce_checkout_terms_and_conditions_checkbox_text',
+	'woocommerce_demo_store_notice',
+	'woocommerce_price_display_suffix',
+	'woocommerce_email_footer_text',
+);
+
 function starter_lingue_wc_options() {
 	return array(
 		'woocommerce_checkout_privacy_policy_text'     => __( 'Privacy nel pagamento', 'starter-lingue' ),
@@ -357,7 +366,7 @@ function starter_lingue_wc_text( $name, $source ) {
 }
 
 function starter_lingue_wc_texts() {
-	foreach ( array_keys( starter_lingue_wc_options() ) as $option ) {
+	foreach ( STARTER_LINGUE_WC_OPTIONS as $option ) {
 		add_filter(
 			'option_' . $option,
 			static function ( $value ) use ( $option ) {

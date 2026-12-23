@@ -1,0 +1,871 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: starter-lingue\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: starter-lingue\n"
+
+#: inc/admin-bar.php:211
+msgid "Stai vedendo solo le voci tradotte in %s"
+msgstr "You are seeing only the items translated into %s"
+
+#: inc/admin-bar.php:212
+msgid "(anche in bozza), con il titolo tradotto: il clic apre la traduzione. I numeri in alto contano tutte le voci."
+msgstr "(drafts too), with the translated title: clicking opens the translation. The numbers at the top count all items."
+
+#: inc/admin-bar.php:214
+msgid "Mostra tutte le lingue"
+msgstr "Show all languages"
+
+#: inc/admin-bar.php:72
+msgid "Lingua degli elenchi"
+msgstr "List language"
+
+#: inc/admin.php:143
+msgid "Originale"
+msgstr "Original"
+
+#: inc/admin.php:145
+msgid "Apri l'originale"
+msgstr "Open the original"
+
+#: inc/admin.php:196
+msgid "Dal titolo, quando pubblichi"
+msgstr "From the title, when you publish"
+
+#: inc/admin.php:209
+msgid "Vedi sul sito"
+msgstr "View on the site"
+
+#: inc/admin.php:212
+msgid "Anteprima (salva prima la bozza)"
+msgstr "Preview (save the draft first)"
+
+#: inc/admin.php:249
+msgid "Non puoi tradurre questo contenuto."
+msgstr "You cannot translate this content."
+
+#: inc/admin.php:289
+msgid "La pagina in %s è cambiata"
+msgstr "The page in %s has changed"
+
+#: inc/admin.php:290
+msgid "Sezioni"
+msgstr "Sections"
+
+#: inc/admin.php:291
+msgid "Piccole modifiche"
+msgstr "Small changes"
+
+#: inc/admin.php:292
+msgid "Nuova"
+msgstr "New"
+
+#: inc/admin.php:293
+msgid "Tolta"
+msgstr "Removed"
+
+#: inc/admin.php:294
+msgid "Spostata"
+msgstr "Moved"
+
+#: inc/admin.php:295
+msgid "Pareggia le sezioni"
+msgstr "Match the sections"
+
+#: inc/admin.php:297
+msgid "Le sezioni nuove arrivano in %s: traducile, poi salva. I testi già tradotti non cambiano."
+msgstr "The new sections arrive in %s: translate them, then save. Texts already translated do not change."
+
+#: inc/admin.php:298
+msgid "Sezioni pareggiate. Controlla e salva; per tornare indietro usa Annulla."
+msgstr "Sections matched. Check and save; to go back use Undo."
+
+#: inc/admin.php:299
+msgid "Prima"
+msgstr "Before"
+
+#: inc/admin.php:30
+msgid "In bozza"
+msgstr "Draft"
+
+#: inc/admin.php:300
+msgid "Ora"
+msgstr "Now"
+
+#: inc/admin.php:301
+msgid "(vuoto)"
+msgstr "(empty)"
+
+#: inc/admin.php:302
+msgid "Stesso testo, cambia la formattazione"
+msgstr "Same text, the formatting changes"
+
+#: inc/admin.php:303
+msgid "Riporta"
+msgstr "Copy over"
+
+#: inc/admin.php:305
+msgid "Mette nella traduzione il nuovo valore in %s"
+msgstr "Puts the new value in %s into the translation"
+
+#: inc/admin.php:306
+msgid "Da riportare a mano: qui la traduzione è fatta diversamente."
+msgstr "To copy over by hand: here the translation is built differently."
+
+#: inc/admin.php:307
+msgid "Archivia"
+msgstr "Dismiss"
+
+#: inc/admin.php:308
+msgid "Toglie l'avviso senza cambiare la traduzione"
+msgstr "Removes the notice without changing the translation"
+
+#: inc/admin.php:309
+msgid "Archivia tutto"
+msgstr "Dismiss all"
+
+#: inc/admin.php:310
+msgid "Vai alla sezione"
+msgstr "Go to the section"
+
+#: inc/admin.php:311
+msgid "La pagina è cambiata nel frattempo: riprova."
+msgstr "The page has changed in the meantime: try again."
+
+#: inc/admin.php:312
+msgid "Salva la pagina per confermare."
+msgstr "Save the page to confirm."
+
+#: inc/admin.php:314
+msgid "In uso: quella della pagina in %s. Se ne imposti un'altra qui, vale solo per questa lingua."
+msgstr "In use: the one of the page in %s. If you set another one here, it applies only to this language."
+
+#: inc/admin.php:32
+msgid "Tradotta"
+msgstr "Translated"
+
+#: inc/admin.php:353
+msgid "Traduci «%1$s» in %2$s"
+msgstr "Translate “%1$s” into %2$s"
+
+#: inc/admin.php:354
+msgid "Consigliato"
+msgstr "Recommended"
+
+#: inc/admin.php:354
+msgid "Parti da un duplicato"
+msgstr "Start from a copy"
+
+#: inc/admin.php:354
+msgid "Trovi già blocchi, foto e testi originali: devi solo tradurre."
+msgstr "Blocks, photos and original texts are already there: you only need to translate."
+
+#: inc/admin.php:355
+msgid "Parti da zero"
+msgstr "Start from scratch"
+
+#: inc/admin.php:355
+msgid "Una pagina vuota, da costruire solo per questa lingua."
+msgstr "An empty page, to build just for this language."
+
+#: inc/admin.php:356
+msgid "Annulla"
+msgstr "Cancel"
+
+#: inc/admin.php:356
+msgid "Crea la traduzione"
+msgstr "Create the translation"
+
+#: inc/content.php:379
+msgid "Lingua non valida."
+msgstr "Invalid language."
+
+#: inc/content.php:406
+msgid "La traduzione è stata modificata da qualcun altro mentre la modificavi: ricarica la pagina e rifai le modifiche."
+msgstr "Someone else changed the translation while you were editing it: reload the page and make your changes again."
+
+#: inc/cookies.php:159
+#: inc/cookies.php:160
+msgid "Banner"
+msgstr "Banner"
+
+#: inc/cookies.php:161
+msgid "Finestra delle preferenze"
+msgstr "Preferences window"
+
+#: inc/cookies.php:162
+msgid "Finestra di rinuncia"
+msgstr "Opt-out window"
+
+#: inc/cookies.php:163
+msgid "Icona dei cookie"
+msgstr "Cookie icon"
+
+#: inc/cookies.php:164
+msgid "Elenco dei cookie"
+msgstr "Cookie list"
+
+#: inc/cookies.php:165
+msgid "Contenuto bloccato"
+msgstr "Blocked content"
+
+#: inc/cookies.php:192
+msgid "Categoria"
+msgstr "Category"
+
+#: inc/cookies.php:192
+msgid "Categoria: descrizione"
+msgstr "Category: description"
+
+#: inc/cookies.php:207
+msgid "durata"
+msgstr "duration"
+
+#: inc/cookies.php:237
+msgid "Banner dei cookie"
+msgstr "Cookie banner"
+
+#: inc/csv.php:40
+msgid "Questo è un file Excel: salvalo come \"CSV UTF-8\" e ricaricalo."
+msgstr "This is an Excel file: save it as \"CSV UTF-8\" and upload it again."
+
+#: inc/csv.php:51
+msgid "Il file è stato salvato senza gli accenti giusti: salvalo come \"CSV UTF-8\" e ricaricalo."
+msgstr "The file was saved without the correct accents: save it as \"CSV UTF-8\" and upload it again."
+
+#: inc/customizer.php:105
+msgid "Il selettore di lingua porta"
+msgstr "The language switcher leads"
+
+#: inc/customizer.php:107
+msgid "Alla stessa pagina tradotta"
+msgstr "To the same page, translated"
+
+#: inc/customizer.php:108
+msgid "Alla home della lingua"
+msgstr "To the home page of the language"
+
+#: inc/customizer.php:119
+msgid "Alla prima visita apri il sito nella lingua del browser"
+msgstr "On the first visit open the site in the browser's language"
+
+#: inc/customizer.php:130
+msgid "Traduci menu, footer e moduli"
+msgstr "Translate menus, footer and forms"
+
+#: inc/customizer.php:92
+msgid "Lingue del sito"
+msgstr "Site languages"
+
+#: inc/customizer.php:94
+msgid "Lingua principale: %s. Scegli le altre."
+msgstr "Main language: %s. Choose the others."
+
+#: inc/fields.php:381
+msgid "Campi della scheda"
+msgstr "Record fields"
+
+#: inc/fields.php:391
+#: inc/transfer.php:428
+#: inc/texts-admin.php:115
+msgid "Da tradurre"
+msgstr "To translate"
+
+#: inc/fields.php:392
+#: inc/transfer.php:429
+msgid "Come l'originale"
+msgstr "Same as the original"
+
+#: inc/fields.php:393
+#: inc/transfer.php:431
+#: inc/texts-admin.php:116
+msgid "Da aggiornare"
+msgstr "To update"
+
+#: inc/fields.php:394
+#: inc/transfer.php:432
+#: inc/texts-admin.php:117
+msgid "Già pronta"
+msgstr "Ready-made"
+
+#: inc/fields.php:395
+#: inc/transfer.php:433
+#: inc/texts-admin.php:118
+msgid "Tradotto"
+msgstr "Translated"
+
+#: inc/fields.php:399
+msgid "Un campo lasciato vuoto mostra il testo originale. Numeri, foto e scelte da elenco si cambiano solo nell'originale."
+msgstr "A field left empty shows the original text. Numbers, photos and list choices are changed only in the original."
+
+#: inc/fields.php:535
+msgid "Descrizione breve del prodotto"
+msgstr "Product short description"
+
+#: inc/fields.php:560
+msgid "L'originale è cambiato"
+msgstr "The original has changed"
+
+#: inc/fields.php:573
+msgid "Ho aggiornato la traduzione: togli l'avviso quando salvo"
+msgstr "I updated the translation: remove the notice when I save"
+
+#: inc/fields.php:612
+#: inc/content.php:399
+msgid "Questo dato è uguale in tutte le lingue: modificalo dalla pagina nella lingua principale."
+msgstr "This value is the same in every language: edit it from the page in the main language."
+
+#: inc/forms.php:169
+msgid "ricevuta, oggetto"
+msgstr "confirmation, subject"
+
+#: inc/forms.php:170
+msgid "ricevuta, testo"
+msgstr "confirmation, text"
+
+#: inc/forms.php:175
+msgid "Messaggi"
+msgstr "Messages"
+
+#: inc/forms.php:182
+msgid "Moduli di contatto"
+msgstr "Contact forms"
+
+#: inc/media.php:16
+msgid "Immagini: testo alternativo"
+msgstr "Images: alternative text"
+
+#: inc/media.php:16
+msgid "Testo alternativo"
+msgstr "Alternative text"
+
+#: inc/media.php:17
+msgid "Immagini: titolo"
+msgstr "Images: title"
+
+#: inc/media.php:18
+msgid "Didascalia"
+msgstr "Caption"
+
+#: inc/media.php:18
+msgid "Immagini: didascalia"
+msgstr "Images: caption"
+
+#: inc/media.php:19
+msgid "Immagini: descrizione"
+msgstr "Images: description"
+
+#: inc/media.php:211
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: inc/seo.php:420
+msgid "Titolo della pagina 404"
+msgstr "404 page title"
+
+#: inc/seo.php:421
+msgid "Titolo della ricerca"
+msgstr "Search title"
+
+#: inc/seo.php:422
+msgid "Briciole: home"
+msgstr "Breadcrumbs: home"
+
+#: inc/seo.php:423
+msgid "Briciole: prefisso"
+msgstr "Breadcrumbs: prefix"
+
+#: inc/seo.php:424
+msgid "Briciole: archivi"
+msgstr "Breadcrumbs: archives"
+
+#: inc/seo.php:425
+msgid "Briciole: ricerca"
+msgstr "Breadcrumbs: search"
+
+#: inc/seo.php:426
+msgid "Briciole: pagina 404"
+msgstr "Breadcrumbs: 404 page"
+
+#: inc/seo.php:440
+msgid "Titolo degli elenchi"
+msgstr "List title"
+
+#: inc/seo.php:446
+msgid "Yoast SEO (modelli)"
+msgstr "Yoast SEO (templates)"
+
+#: inc/store.php:166
+msgid "Questo contenuto non si può tradurre."
+msgstr "This content cannot be translated."
+
+#: inc/store.php:223
+msgid "Non è stato possibile creare la traduzione."
+msgstr "The translation could not be created."
+
+#: inc/store.php:347
+msgid "Non puoi leggere questo contenuto."
+msgstr "You cannot read this content."
+
+#: inc/store.php:57
+#: inc/customizer.php:52
+#: inc/admin.php:128
+msgid "Traduzioni"
+msgstr "Translations"
+
+#: inc/store.php:58
+#: inc/admin.php:126
+msgid "Traduzione"
+msgstr "Translation"
+
+#: inc/store.php:59
+msgid "Modifica traduzione"
+msgstr "Edit translation"
+
+#: inc/sync.php:1030
+msgid "Pagina"
+msgstr "Page"
+
+#: inc/sync.php:1493
+#: inc/admin.php:174
+msgid "Questa traduzione non è collegata a nessun contenuto."
+msgstr "This translation is not linked to any content."
+
+#: inc/sync.php:1502
+msgid "Non riesco a confrontare le due pagine: un blocco è scritto male."
+msgstr "The two pages cannot be compared: a block is malformed."
+
+#: inc/sync.php:1511
+msgid "L'originale è cambiato di nuovo: riguarda l'elenco e riprova."
+msgstr "The original has changed again: check the list and try again."
+
+#: inc/sync.php:558
+msgid "No"
+msgstr "No"
+
+#: inc/sync.php:558
+msgid "Sì"
+msgstr "Yes"
+
+#: inc/sync.php:631
+msgid "Voci: %d"
+msgstr "Items: %d"
+
+#: inc/sync.php:633
+msgid "Ordine cambiato"
+msgstr "Order changed"
+
+#: inc/sync.php:654
+msgid "Classi CSS"
+msgstr "CSS classes"
+
+#: inc/sync.php:655
+msgid "Larghezza"
+msgstr "Width"
+
+#: inc/sync.php:656
+msgid "Ancora"
+msgstr "Anchor"
+
+#: inc/sync.php:677
+msgid "Aspetto del blocco"
+msgstr "Block style"
+
+#: inc/sync.php:699
+msgid "Blocchi interni"
+msgstr "Inner blocks"
+
+#: inc/terms.php:36
+msgid "Nome"
+msgstr "Name"
+
+#: inc/terms.php:37
+#: inc/media.php:19
+msgid "Descrizione"
+msgstr "Description"
+
+#: inc/terms.php:38
+#: inc/transfer.php:320
+msgid "Occhiello"
+msgstr "Eyebrow"
+
+#: inc/terms.php:42
+msgid "Ruolo"
+msgstr "Role"
+
+#: inc/terms.php:47
+#: inc/transfer.php:321
+msgid "Titolo SEO"
+msgstr "SEO title"
+
+#: inc/terms.php:48
+#: inc/transfer.php:322
+#: inc/transfer.php:334
+msgid "Meta description"
+msgstr "Meta description"
+
+#: inc/terms.php:584
+msgid "Categorie e filtri"
+msgstr "Categories and filters"
+
+#: inc/terms.php:597
+msgid "Indirizzi (parte fissa)"
+msgstr "Addresses (fixed part)"
+
+#: inc/terms.php:649
+#: inc/admin.php:194
+msgid "Indirizzo della pagina"
+msgstr "Page address"
+
+#: inc/terms.php:651
+msgid "Dal nome, al primo salvataggio"
+msgstr "From the name, on first save"
+
+#: inc/texts-admin.php:102
+msgid "Immagini (si traducono nei Media)"
+msgstr "Images (translated in Media)"
+
+#: inc/texts-admin.php:104
+#: inc/texts-admin.php:188
+msgid "%d da tradurre"
+msgid_plural "%d da tradurre"
+msgstr[0] "%d to translate"
+msgstr[1] "%d to translate"
+
+#: inc/texts-admin.php:125
+msgid "Traduzioni salvate."
+msgstr "Translations saved."
+
+#: inc/texts-admin.php:144
+msgid "Cerca un testo"
+msgstr "Search for a text"
+
+#: inc/texts-admin.php:178
+msgid "Va bene così"
+msgstr "Fine as it is"
+
+#: inc/texts-admin.php:18
+#: inc/texts-admin.php:18
+#: inc/texts-admin.php:122
+msgid "Testi tradotti"
+msgstr "Translated texts"
+
+#: inc/texts-admin.php:188
+msgid "Completo"
+msgstr "Complete"
+
+#: inc/texts-admin.php:195
+msgid "Salva le traduzioni"
+msgstr "Save translations"
+
+#: inc/texts-admin.php:207
+msgid "Non puoi modificare questi testi."
+msgstr "You cannot edit these texts."
+
+#: inc/texts.php:223
+msgid "Motto del sito"
+msgstr "Site tagline"
+
+#: inc/texts.php:224
+msgid "Barra annunci: un annuncio per riga"
+msgstr "Announcement bar: one announcement per line"
+
+#: inc/texts.php:225
+msgid "Barra annunci: etichetta"
+msgstr "Announcement bar: label"
+
+#: inc/texts.php:226
+msgid "Pulsante dell'header"
+msgstr "Header button"
+
+#: inc/texts.php:227
+msgid "Pulsante WhatsApp"
+msgstr "WhatsApp button"
+
+#: inc/texts.php:231
+msgid "Scritta del caricamento"
+msgstr "Loading text"
+
+#: inc/texts.php:235
+msgid "Scritta tra un progetto e l'altro"
+msgstr "Text between projects"
+
+#: inc/texts.php:239
+msgid "Avviso negozio in prova"
+msgstr "Test shop notice"
+
+#: inc/texts.php:274
+msgid "Contatti: una voce per riga"
+msgstr "Contacts: one item per line"
+
+#: inc/texts.php:275
+msgid "Copyright"
+msgstr "Copyright"
+
+#: inc/texts.php:276
+msgid "Link privacy"
+msgstr "Privacy link"
+
+#: inc/texts.php:277
+msgid "Link cookie"
+msgstr "Cookie link"
+
+#: inc/texts.php:278
+msgid "Link termini"
+msgstr "Terms link"
+
+#: inc/texts.php:279
+msgid "Link crediti"
+msgstr "Credits link"
+
+#: inc/texts.php:304
+msgid "Header, barra annunci e avvisi"
+msgstr "Header, announcement bar and notices"
+
+#: inc/texts.php:305
+msgid "Footer"
+msgstr "Footer"
+
+#: inc/texts.php:306
+msgid "Menu"
+msgstr "Menu"
+
+#: inc/texts.php:339
+msgid "Testi fissi del tema"
+msgstr "Theme fixed texts"
+
+#: inc/transfer.php:1000
+msgid "Ricarica il file compilato: le pagine che mancano si creano in bozza, le altre si aggiornano. Prima di cambiare qualcosa ti dico che cosa ho trovato."
+msgstr "Upload the filled-in file: missing pages are created as drafts, the others are updated. Before changing anything, you see what was found."
+
+#: inc/transfer.php:1001
+msgid "File CSV da importare"
+msgstr "CSV file to import"
+
+#: inc/transfer.php:1034
+msgid "Leggo il file…"
+msgstr "Reading the file…"
+
+#: inc/transfer.php:1035
+msgid "Importo…"
+msgstr "Importing…"
+
+#: inc/transfer.php:1036
+msgid "Qualcosa è andato storto. Riprova."
+msgstr "Something went wrong. Try again."
+
+#: inc/transfer.php:303
+#: inc/sync.php:1023
+#: inc/media.php:17
+msgid "Titolo"
+msgstr "Title"
+
+#: inc/transfer.php:304
+#: inc/sync.php:1024
+msgid "Riassunto"
+msgstr "Excerpt"
+
+#: inc/transfer.php:311
+msgid "Indirizzo della pagina (facoltativo: vuoto = dal titolo)"
+msgstr "Page address (optional: empty = from the title)"
+
+#: inc/transfer.php:402
+#: inc/sync.php:573
+#: inc/sync.php:607
+msgid "Testo"
+msgstr "Text"
+
+#: inc/transfer.php:430
+msgid "Da scrivere"
+msgstr "To write"
+
+#: inc/transfer.php:439
+msgid "Dove"
+msgstr "Where"
+
+#: inc/transfer.php:439
+msgid "Stato"
+msgstr "Status"
+
+#: inc/transfer.php:527
+msgid "Non puoi esportare le traduzioni."
+msgstr "You cannot export translations."
+
+#: inc/transfer.php:542
+msgid "Non c'è niente da tradurre o aggiornare: le traduzioni sono complete."
+msgstr "There is nothing to translate or update: the translations are complete."
+
+#: inc/transfer.php:542
+msgid "Traduzioni complete"
+msgstr "Translations complete"
+
+#: inc/transfer.php:649
+msgid "Non puoi modificare questa traduzione."
+msgstr "You cannot edit this translation."
+
+#: inc/transfer.php:751
+msgid "Questo file non viene da \"Esporta\", oppure sono state tolte la prima riga o delle colonne."
+msgstr "This file does not come from \"Export\", or the first row or some columns were removed."
+
+#: inc/transfer.php:762
+msgid "Nel file c'è: %s. Sul sito non è accesa."
+msgstr "The file contains: %s. It is not switched on in the site."
+
+#: inc/transfer.php:899
+msgid "Non puoi importare traduzioni."
+msgstr "You cannot import translations."
+
+#: inc/transfer.php:905
+msgid "Il file non è arrivato: forse è troppo grande per questo server."
+msgstr "The file did not arrive: it may be too large for this server."
+
+#: inc/transfer.php:930
+msgid "Niente da importare: il sito ha già questi testi."
+msgstr "Nothing to import: the site already has these texts."
+
+#: inc/transfer.php:935
+msgid "%1$d testo da aggiornare in %2$s."
+msgid_plural "%1$d testi da aggiornare in %2$s."
+msgstr[0] "%1$d text to update in %2$s."
+msgstr[1] "%1$d texts to update in %2$s."
+
+#: inc/transfer.php:935
+msgid "%1$d testo importato in %2$s."
+msgid_plural "%1$d testi importati in %2$s."
+msgstr[0] "%1$d text imported in %2$s."
+msgstr[1] "%1$d texts imported in %2$s."
+
+#: inc/transfer.php:941
+msgid "%1$d descrizione di Yoast che mancava in %2$s."
+msgid_plural "%1$d descrizioni di Yoast che mancavano in %2$s."
+msgstr[0] "%1$d missing Yoast description in %2$s."
+msgstr[1] "%1$d missing Yoast descriptions in %2$s."
+
+#: inc/transfer.php:946
+msgid "%d pagina nuova, in bozza: la pubblichi tu quando vuoi."
+msgid_plural "%d pagine nuove, in bozza: le pubblichi tu quando vuoi."
+msgstr[0] "%d new page, as a draft: publish it whenever you like."
+msgstr[1] "%d new pages, as drafts: publish them whenever you like."
+
+#: inc/transfer.php:951
+msgid "%d testo saltato: l'originale nel frattempo è cambiato o non c'è più."
+msgid_plural "%d testi saltati: l'originale nel frattempo è cambiato o non c'è più."
+msgstr[0] "%d text skipped: the original has changed in the meantime or no longer exists."
+msgstr[1] "%d texts skipped: the original has changed in the meantime or no longer exists."
+
+#: inc/transfer.php:956
+msgid "Colonne saltate, lingua non accesa: %s."
+msgstr "Columns skipped, language not switched on: %s."
+
+#: inc/transfer.php:977
+msgid "Esporta"
+msgstr "Export"
+
+#: inc/transfer.php:978
+msgid "Un file CSV con tutti i testi del sito e le traduzioni che ci sono già, da mandare a chi traduce."
+msgstr "A CSV file with all the site texts and the existing translations, to send to the translator."
+
+#: inc/transfer.php:979
+#: inc/texts-admin.php:145
+msgid "Solo quelli da tradurre o aggiornare"
+msgstr "Only the ones to translate or update"
+
+#: inc/transfer.php:985
+#: inc/admin-bar.php:70
+#: inc/admin-bar.php:80
+msgid "Tutte le lingue"
+msgstr "All languages"
+
+#: inc/transfer.php:998
+msgid "Importante:"
+msgstr "Important:"
+
+#: inc/transfer.php:998
+msgid "chi traduce compila la colonna della sua lingua e salva il file come \"CSV UTF-8\". Con gli altri formati accenti e alfabeti diversi si rovinano."
+msgstr "the translator fills in the column of their language and saves the file as \"CSV UTF-8\". With other formats, accents and other alphabets get corrupted."
+
+#: inc/transfer.php:999
+#: inc/transfer.php:1003
+msgid "Importa"
+msgstr "Import"
+
+#: inc/updater.php:266
+msgid "Impossibile preparare la cartella del plugin aggiornato."
+msgstr "Could not prepare the folder of the updated plugin."
+
+#: inc/woocommerce.php:192
+msgid "Testo del pulsante"
+msgstr "Button text"
+
+#: inc/woocommerce.php:195
+msgid "Nota d'acquisto"
+msgstr "Purchase note"
+
+#: inc/woocommerce.php:202
+msgid "Descrizione di «%s»"
+msgstr "Description of “%s”"
+
+#: inc/woocommerce.php:298
+msgid "Privacy nel pagamento"
+msgstr "Privacy at checkout"
+
+#: inc/woocommerce.php:299
+msgid "Privacy nella registrazione"
+msgstr "Privacy at registration"
+
+#: inc/woocommerce.php:300
+msgid "Casella dei termini"
+msgstr "Terms checkbox"
+
+#: inc/woocommerce.php:301
+msgid "Avviso del negozio"
+msgstr "Store notice"
+
+#: inc/woocommerce.php:302
+msgid "Testo dopo il prezzo"
+msgstr "Text after the price"
+
+#: inc/woocommerce.php:303
+msgid "Email: testo in fondo"
+msgstr "Email: footer text"
+
+#: inc/woocommerce.php:491
+msgid "descrizione"
+msgstr "description"
+
+#: inc/woocommerce.php:491
+msgid "istruzioni"
+msgstr "instructions"
+
+#: inc/woocommerce.php:491
+msgid "nome"
+msgstr "name"
+
+#: inc/woocommerce.php:501
+msgid "Spedizione"
+msgstr "Shipping"
+
+#: inc/woocommerce.php:512
+msgid "Email"
+msgstr "Email"
+
+#: inc/woocommerce.php:520
+#: inc/woocommerce.php:529
+msgid "Attributo"
+msgstr "Attribute"
+
+#: inc/woocommerce.php:539
+msgid "Negozio: pagamenti, spedizioni, email"
+msgstr "Shop: payments, shipping, emails"
+
+#: inc/woocommerce.php:540
+msgid "Attributi dei prodotti"
+msgstr "Product attributes"
+
+#: inc/woocommerce.php:711
+msgid "Lingua del cliente:"
+msgstr "Customer language:"

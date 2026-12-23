@@ -1,0 +1,869 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: starter-lingue\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: starter-lingue\n"
+
+#: inc/admin-bar.php:211
+msgid "Stai vedendo solo le voci tradotte in %s"
+msgstr ""
+
+#: inc/admin-bar.php:212
+msgid "(anche in bozza), con il titolo tradotto: il clic apre la traduzione. I numeri in alto contano tutte le voci."
+msgstr ""
+
+#: inc/admin-bar.php:214
+msgid "Mostra tutte le lingue"
+msgstr ""
+
+#: inc/admin-bar.php:72
+msgid "Lingua degli elenchi"
+msgstr ""
+
+#: inc/admin.php:143
+msgid "Originale"
+msgstr ""
+
+#: inc/admin.php:145
+msgid "Apri l'originale"
+msgstr ""
+
+#: inc/admin.php:196
+msgid "Dal titolo, quando pubblichi"
+msgstr ""
+
+#: inc/admin.php:209
+msgid "Vedi sul sito"
+msgstr ""
+
+#: inc/admin.php:212
+msgid "Anteprima (salva prima la bozza)"
+msgstr ""
+
+#: inc/admin.php:249
+msgid "Non puoi tradurre questo contenuto."
+msgstr ""
+
+#: inc/admin.php:289
+msgid "La pagina in %s è cambiata"
+msgstr ""
+
+#: inc/admin.php:290
+msgid "Sezioni"
+msgstr ""
+
+#: inc/admin.php:291
+msgid "Piccole modifiche"
+msgstr ""
+
+#: inc/admin.php:292
+msgid "Nuova"
+msgstr ""
+
+#: inc/admin.php:293
+msgid "Tolta"
+msgstr ""
+
+#: inc/admin.php:294
+msgid "Spostata"
+msgstr ""
+
+#: inc/admin.php:295
+msgid "Pareggia le sezioni"
+msgstr ""
+
+#: inc/admin.php:297
+msgid "Le sezioni nuove arrivano in %s: traducile, poi salva. I testi già tradotti non cambiano."
+msgstr ""
+
+#: inc/admin.php:298
+msgid "Sezioni pareggiate. Controlla e salva; per tornare indietro usa Annulla."
+msgstr ""
+
+#: inc/admin.php:299
+msgid "Prima"
+msgstr ""
+
+#: inc/admin.php:30
+msgid "In bozza"
+msgstr ""
+
+#: inc/admin.php:300
+msgid "Ora"
+msgstr ""
+
+#: inc/admin.php:301
+msgid "(vuoto)"
+msgstr ""
+
+#: inc/admin.php:302
+msgid "Stesso testo, cambia la formattazione"
+msgstr ""
+
+#: inc/admin.php:303
+msgid "Riporta"
+msgstr ""
+
+#: inc/admin.php:305
+msgid "Mette nella traduzione il nuovo valore in %s"
+msgstr ""
+
+#: inc/admin.php:306
+msgid "Da riportare a mano: qui la traduzione è fatta diversamente."
+msgstr ""
+
+#: inc/admin.php:307
+msgid "Archivia"
+msgstr ""
+
+#: inc/admin.php:308
+msgid "Toglie l'avviso senza cambiare la traduzione"
+msgstr ""
+
+#: inc/admin.php:309
+msgid "Archivia tutto"
+msgstr ""
+
+#: inc/admin.php:310
+msgid "Vai alla sezione"
+msgstr ""
+
+#: inc/admin.php:311
+msgid "La pagina è cambiata nel frattempo: riprova."
+msgstr ""
+
+#: inc/admin.php:312
+msgid "Salva la pagina per confermare."
+msgstr ""
+
+#: inc/admin.php:314
+msgid "In uso: quella della pagina in %s. Se ne imposti un'altra qui, vale solo per questa lingua."
+msgstr ""
+
+#: inc/admin.php:32
+msgid "Tradotta"
+msgstr ""
+
+#: inc/admin.php:353
+msgid "Traduci «%1$s» in %2$s"
+msgstr ""
+
+#: inc/admin.php:354
+msgid "Consigliato"
+msgstr ""
+
+#: inc/admin.php:354
+msgid "Parti da un duplicato"
+msgstr ""
+
+#: inc/admin.php:354
+msgid "Trovi già blocchi, foto e testi originali: devi solo tradurre."
+msgstr ""
+
+#: inc/admin.php:355
+msgid "Parti da zero"
+msgstr ""
+
+#: inc/admin.php:355
+msgid "Una pagina vuota, da costruire solo per questa lingua."
+msgstr ""
+
+#: inc/admin.php:356
+msgid "Annulla"
+msgstr ""
+
+#: inc/admin.php:356
+msgid "Crea la traduzione"
+msgstr ""
+
+#: inc/content.php:379
+msgid "Lingua non valida."
+msgstr ""
+
+#: inc/content.php:406
+msgid "La traduzione è stata modificata da qualcun altro mentre la modificavi: ricarica la pagina e rifai le modifiche."
+msgstr ""
+
+#: inc/cookies.php:159
+#: inc/cookies.php:160
+msgid "Banner"
+msgstr ""
+
+#: inc/cookies.php:161
+msgid "Finestra delle preferenze"
+msgstr ""
+
+#: inc/cookies.php:162
+msgid "Finestra di rinuncia"
+msgstr ""
+
+#: inc/cookies.php:163
+msgid "Icona dei cookie"
+msgstr ""
+
+#: inc/cookies.php:164
+msgid "Elenco dei cookie"
+msgstr ""
+
+#: inc/cookies.php:165
+msgid "Contenuto bloccato"
+msgstr ""
+
+#: inc/cookies.php:192
+msgid "Categoria"
+msgstr ""
+
+#: inc/cookies.php:192
+msgid "Categoria: descrizione"
+msgstr ""
+
+#: inc/cookies.php:207
+msgid "durata"
+msgstr ""
+
+#: inc/cookies.php:237
+msgid "Banner dei cookie"
+msgstr ""
+
+#: inc/csv.php:40
+msgid "Questo è un file Excel: salvalo come \"CSV UTF-8\" e ricaricalo."
+msgstr ""
+
+#: inc/csv.php:51
+msgid "Il file è stato salvato senza gli accenti giusti: salvalo come \"CSV UTF-8\" e ricaricalo."
+msgstr ""
+
+#: inc/customizer.php:105
+msgid "Il selettore di lingua porta"
+msgstr ""
+
+#: inc/customizer.php:107
+msgid "Alla stessa pagina tradotta"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid "Alla home della lingua"
+msgstr ""
+
+#: inc/customizer.php:119
+msgid "Alla prima visita apri il sito nella lingua del browser"
+msgstr ""
+
+#: inc/customizer.php:130
+msgid "Traduci menu, footer e moduli"
+msgstr ""
+
+#: inc/customizer.php:92
+msgid "Lingue del sito"
+msgstr ""
+
+#: inc/customizer.php:94
+msgid "Lingua principale: %s. Scegli le altre."
+msgstr ""
+
+#: inc/fields.php:381
+msgid "Campi della scheda"
+msgstr ""
+
+#: inc/fields.php:391
+#: inc/transfer.php:428
+#: inc/texts-admin.php:115
+msgid "Da tradurre"
+msgstr ""
+
+#: inc/fields.php:392
+#: inc/transfer.php:429
+msgid "Come l'originale"
+msgstr ""
+
+#: inc/fields.php:393
+#: inc/transfer.php:431
+#: inc/texts-admin.php:116
+msgid "Da aggiornare"
+msgstr ""
+
+#: inc/fields.php:394
+#: inc/transfer.php:432
+#: inc/texts-admin.php:117
+msgid "Già pronta"
+msgstr ""
+
+#: inc/fields.php:395
+#: inc/transfer.php:433
+#: inc/texts-admin.php:118
+msgid "Tradotto"
+msgstr ""
+
+#: inc/fields.php:399
+msgid "Un campo lasciato vuoto mostra il testo originale. Numeri, foto e scelte da elenco si cambiano solo nell'originale."
+msgstr ""
+
+#: inc/fields.php:535
+msgid "Descrizione breve del prodotto"
+msgstr ""
+
+#: inc/fields.php:560
+msgid "L'originale è cambiato"
+msgstr ""
+
+#: inc/fields.php:573
+msgid "Ho aggiornato la traduzione: togli l'avviso quando salvo"
+msgstr ""
+
+#: inc/fields.php:612
+#: inc/content.php:399
+msgid "Questo dato è uguale in tutte le lingue: modificalo dalla pagina nella lingua principale."
+msgstr ""
+
+#: inc/forms.php:169
+msgid "ricevuta, oggetto"
+msgstr ""
+
+#: inc/forms.php:170
+msgid "ricevuta, testo"
+msgstr ""
+
+#: inc/forms.php:175
+msgid "Messaggi"
+msgstr ""
+
+#: inc/forms.php:182
+msgid "Moduli di contatto"
+msgstr ""
+
+#: inc/media.php:16
+msgid "Immagini: testo alternativo"
+msgstr ""
+
+#: inc/media.php:16
+msgid "Testo alternativo"
+msgstr ""
+
+#: inc/media.php:17
+msgid "Immagini: titolo"
+msgstr ""
+
+#: inc/media.php:18
+msgid "Didascalia"
+msgstr ""
+
+#: inc/media.php:18
+msgid "Immagini: didascalia"
+msgstr ""
+
+#: inc/media.php:19
+msgid "Immagini: descrizione"
+msgstr ""
+
+#: inc/media.php:211
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: inc/seo.php:420
+msgid "Titolo della pagina 404"
+msgstr ""
+
+#: inc/seo.php:421
+msgid "Titolo della ricerca"
+msgstr ""
+
+#: inc/seo.php:422
+msgid "Briciole: home"
+msgstr ""
+
+#: inc/seo.php:423
+msgid "Briciole: prefisso"
+msgstr ""
+
+#: inc/seo.php:424
+msgid "Briciole: archivi"
+msgstr ""
+
+#: inc/seo.php:425
+msgid "Briciole: ricerca"
+msgstr ""
+
+#: inc/seo.php:426
+msgid "Briciole: pagina 404"
+msgstr ""
+
+#: inc/seo.php:440
+msgid "Titolo degli elenchi"
+msgstr ""
+
+#: inc/seo.php:446
+msgid "Yoast SEO (modelli)"
+msgstr ""
+
+#: inc/store.php:166
+msgid "Questo contenuto non si può tradurre."
+msgstr ""
+
+#: inc/store.php:223
+msgid "Non è stato possibile creare la traduzione."
+msgstr ""
+
+#: inc/store.php:347
+msgid "Non puoi leggere questo contenuto."
+msgstr ""
+
+#: inc/store.php:57
+#: inc/customizer.php:52
+#: inc/admin.php:128
+msgid "Traduzioni"
+msgstr ""
+
+#: inc/store.php:58
+#: inc/admin.php:126
+msgid "Traduzione"
+msgstr ""
+
+#: inc/store.php:59
+msgid "Modifica traduzione"
+msgstr ""
+
+#: inc/sync.php:1030
+msgid "Pagina"
+msgstr ""
+
+#: inc/sync.php:1493
+#: inc/admin.php:174
+msgid "Questa traduzione non è collegata a nessun contenuto."
+msgstr ""
+
+#: inc/sync.php:1502
+msgid "Non riesco a confrontare le due pagine: un blocco è scritto male."
+msgstr ""
+
+#: inc/sync.php:1511
+msgid "L'originale è cambiato di nuovo: riguarda l'elenco e riprova."
+msgstr ""
+
+#: inc/sync.php:558
+msgid "No"
+msgstr ""
+
+#: inc/sync.php:558
+msgid "Sì"
+msgstr ""
+
+#: inc/sync.php:631
+msgid "Voci: %d"
+msgstr ""
+
+#: inc/sync.php:633
+msgid "Ordine cambiato"
+msgstr ""
+
+#: inc/sync.php:654
+msgid "Classi CSS"
+msgstr ""
+
+#: inc/sync.php:655
+msgid "Larghezza"
+msgstr ""
+
+#: inc/sync.php:656
+msgid "Ancora"
+msgstr ""
+
+#: inc/sync.php:677
+msgid "Aspetto del blocco"
+msgstr ""
+
+#: inc/sync.php:699
+msgid "Blocchi interni"
+msgstr ""
+
+#: inc/terms.php:36
+msgid "Nome"
+msgstr ""
+
+#: inc/terms.php:37
+#: inc/media.php:19
+msgid "Descrizione"
+msgstr ""
+
+#: inc/terms.php:38
+#: inc/transfer.php:320
+msgid "Occhiello"
+msgstr ""
+
+#: inc/terms.php:42
+msgid "Ruolo"
+msgstr ""
+
+#: inc/terms.php:47
+#: inc/transfer.php:321
+msgid "Titolo SEO"
+msgstr ""
+
+#: inc/terms.php:48
+#: inc/transfer.php:322
+#: inc/transfer.php:334
+msgid "Meta description"
+msgstr ""
+
+#: inc/terms.php:584
+msgid "Categorie e filtri"
+msgstr ""
+
+#: inc/terms.php:597
+msgid "Indirizzi (parte fissa)"
+msgstr ""
+
+#: inc/terms.php:649
+#: inc/admin.php:194
+msgid "Indirizzo della pagina"
+msgstr ""
+
+#: inc/terms.php:651
+msgid "Dal nome, al primo salvataggio"
+msgstr ""
+
+#: inc/texts-admin.php:102
+msgid "Immagini (si traducono nei Media)"
+msgstr ""
+
+#: inc/texts-admin.php:104
+#: inc/texts-admin.php:188
+msgid "%d da tradurre"
+msgid_plural "%d da tradurre"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/texts-admin.php:125
+msgid "Traduzioni salvate."
+msgstr ""
+
+#: inc/texts-admin.php:144
+msgid "Cerca un testo"
+msgstr ""
+
+#: inc/texts-admin.php:178
+msgid "Va bene così"
+msgstr ""
+
+#: inc/texts-admin.php:18
+#: inc/texts-admin.php:18
+#: inc/texts-admin.php:122
+msgid "Testi tradotti"
+msgstr ""
+
+#: inc/texts-admin.php:188
+msgid "Completo"
+msgstr ""
+
+#: inc/texts-admin.php:195
+msgid "Salva le traduzioni"
+msgstr ""
+
+#: inc/texts-admin.php:207
+msgid "Non puoi modificare questi testi."
+msgstr ""
+
+#: inc/texts.php:223
+msgid "Motto del sito"
+msgstr ""
+
+#: inc/texts.php:224
+msgid "Barra annunci: un annuncio per riga"
+msgstr ""
+
+#: inc/texts.php:225
+msgid "Barra annunci: etichetta"
+msgstr ""
+
+#: inc/texts.php:226
+msgid "Pulsante dell'header"
+msgstr ""
+
+#: inc/texts.php:227
+msgid "Pulsante WhatsApp"
+msgstr ""
+
+#: inc/texts.php:231
+msgid "Scritta del caricamento"
+msgstr ""
+
+#: inc/texts.php:235
+msgid "Scritta tra un progetto e l'altro"
+msgstr ""
+
+#: inc/texts.php:239
+msgid "Avviso negozio in prova"
+msgstr ""
+
+#: inc/texts.php:274
+msgid "Contatti: una voce per riga"
+msgstr ""
+
+#: inc/texts.php:275
+msgid "Copyright"
+msgstr ""
+
+#: inc/texts.php:276
+msgid "Link privacy"
+msgstr ""
+
+#: inc/texts.php:277
+msgid "Link cookie"
+msgstr ""
+
+#: inc/texts.php:278
+msgid "Link termini"
+msgstr ""
+
+#: inc/texts.php:279
+msgid "Link crediti"
+msgstr ""
+
+#: inc/texts.php:304
+msgid "Header, barra annunci e avvisi"
+msgstr ""
+
+#: inc/texts.php:305
+msgid "Footer"
+msgstr ""
+
+#: inc/texts.php:306
+msgid "Menu"
+msgstr ""
+
+#: inc/texts.php:339
+msgid "Testi fissi del tema"
+msgstr ""
+
+#: inc/transfer.php:1000
+msgid "Ricarica il file compilato: le pagine che mancano si creano in bozza, le altre si aggiornano. Prima di cambiare qualcosa ti dico che cosa ho trovato."
+msgstr ""
+
+#: inc/transfer.php:1001
+msgid "File CSV da importare"
+msgstr ""
+
+#: inc/transfer.php:1034
+msgid "Leggo il file…"
+msgstr ""
+
+#: inc/transfer.php:1035
+msgid "Importo…"
+msgstr ""
+
+#: inc/transfer.php:1036
+msgid "Qualcosa è andato storto. Riprova."
+msgstr ""
+
+#: inc/transfer.php:303
+#: inc/sync.php:1023
+#: inc/media.php:17
+msgid "Titolo"
+msgstr ""
+
+#: inc/transfer.php:304
+#: inc/sync.php:1024
+msgid "Riassunto"
+msgstr ""
+
+#: inc/transfer.php:311
+msgid "Indirizzo della pagina (facoltativo: vuoto = dal titolo)"
+msgstr ""
+
+#: inc/transfer.php:402
+#: inc/sync.php:573
+#: inc/sync.php:607
+msgid "Testo"
+msgstr ""
+
+#: inc/transfer.php:430
+msgid "Da scrivere"
+msgstr ""
+
+#: inc/transfer.php:439
+msgid "Dove"
+msgstr ""
+
+#: inc/transfer.php:439
+msgid "Stato"
+msgstr ""
+
+#: inc/transfer.php:527
+msgid "Non puoi esportare le traduzioni."
+msgstr ""
+
+#: inc/transfer.php:542
+msgid "Non c'è niente da tradurre o aggiornare: le traduzioni sono complete."
+msgstr ""
+
+#: inc/transfer.php:542
+msgid "Traduzioni complete"
+msgstr ""
+
+#: inc/transfer.php:649
+msgid "Non puoi modificare questa traduzione."
+msgstr ""
+
+#: inc/transfer.php:751
+msgid "Questo file non viene da \"Esporta\", oppure sono state tolte la prima riga o delle colonne."
+msgstr ""
+
+#: inc/transfer.php:762
+msgid "Nel file c'è: %s. Sul sito non è accesa."
+msgstr ""
+
+#: inc/transfer.php:899
+msgid "Non puoi importare traduzioni."
+msgstr ""
+
+#: inc/transfer.php:905
+msgid "Il file non è arrivato: forse è troppo grande per questo server."
+msgstr ""
+
+#: inc/transfer.php:930
+msgid "Niente da importare: il sito ha già questi testi."
+msgstr ""
+
+#: inc/transfer.php:935
+msgid "%1$d testo da aggiornare in %2$s."
+msgid_plural "%1$d testi da aggiornare in %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/transfer.php:935
+msgid "%1$d testo importato in %2$s."
+msgid_plural "%1$d testi importati in %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/transfer.php:941
+msgid "%1$d descrizione di Yoast che mancava in %2$s."
+msgid_plural "%1$d descrizioni di Yoast che mancavano in %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/transfer.php:946
+msgid "%d pagina nuova, in bozza: la pubblichi tu quando vuoi."
+msgid_plural "%d pagine nuove, in bozza: le pubblichi tu quando vuoi."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/transfer.php:951
+msgid "%d testo saltato: l'originale nel frattempo è cambiato o non c'è più."
+msgid_plural "%d testi saltati: l'originale nel frattempo è cambiato o non c'è più."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/transfer.php:956
+msgid "Colonne saltate, lingua non accesa: %s."
+msgstr ""
+
+#: inc/transfer.php:977
+msgid "Esporta"
+msgstr ""
+
+#: inc/transfer.php:978
+msgid "Un file CSV con tutti i testi del sito e le traduzioni che ci sono già, da mandare a chi traduce."
+msgstr ""
+
+#: inc/transfer.php:979
+#: inc/texts-admin.php:145
+msgid "Solo quelli da tradurre o aggiornare"
+msgstr ""
+
+#: inc/transfer.php:985
+#: inc/admin-bar.php:70
+#: inc/admin-bar.php:80
+msgid "Tutte le lingue"
+msgstr ""
+
+#: inc/transfer.php:998
+msgid "Importante:"
+msgstr ""
+
+#: inc/transfer.php:998
+msgid "chi traduce compila la colonna della sua lingua e salva il file come \"CSV UTF-8\". Con gli altri formati accenti e alfabeti diversi si rovinano."
+msgstr ""
+
+#: inc/transfer.php:999
+#: inc/transfer.php:1003
+msgid "Importa"
+msgstr ""
+
+#: inc/updater.php:266
+msgid "Impossibile preparare la cartella del plugin aggiornato."
+msgstr ""
+
+#: inc/woocommerce.php:192
+msgid "Testo del pulsante"
+msgstr ""
+
+#: inc/woocommerce.php:195
+msgid "Nota d'acquisto"
+msgstr ""
+
+#: inc/woocommerce.php:202
+msgid "Descrizione di «%s»"
+msgstr ""
+
+#: inc/woocommerce.php:298
+msgid "Privacy nel pagamento"
+msgstr ""
+
+#: inc/woocommerce.php:299
+msgid "Privacy nella registrazione"
+msgstr ""
+
+#: inc/woocommerce.php:300
+msgid "Casella dei termini"
+msgstr ""
+
+#: inc/woocommerce.php:301
+msgid "Avviso del negozio"
+msgstr ""
+
+#: inc/woocommerce.php:302
+msgid "Testo dopo il prezzo"
+msgstr ""
+
+#: inc/woocommerce.php:303
+msgid "Email: testo in fondo"
+msgstr ""
+
+#: inc/woocommerce.php:491
+msgid "descrizione"
+msgstr ""
+
+#: inc/woocommerce.php:491
+msgid "istruzioni"
+msgstr ""
+
+#: inc/woocommerce.php:491
+msgid "nome"
+msgstr ""
+
+#: inc/woocommerce.php:501
+msgid "Spedizione"
+msgstr ""
+
+#: inc/woocommerce.php:512
+msgid "Email"
+msgstr ""
+
+#: inc/woocommerce.php:520
+#: inc/woocommerce.php:529
+msgid "Attributo"
+msgstr ""
+
+#: inc/woocommerce.php:539
+msgid "Negozio: pagamenti, spedizioni, email"
+msgstr ""
+
+#: inc/woocommerce.php:540
+msgid "Attributi dei prodotti"
+msgstr ""
+
+#: inc/woocommerce.php:711
+msgid "Lingua del cliente:"
+msgstr ""
